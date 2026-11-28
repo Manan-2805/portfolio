@@ -1,0 +1,20 @@
+name: Portfolio checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 2
+      - run: python3 tests/check.py
+      - run: node --check theme.js
+      - run: node --check tests/browser.mjs
+      - run: git diff-tree --check HEAD^ HEAD
