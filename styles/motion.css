@@ -1,0 +1,50 @@
+@keyframes aurora-drift {
+  from { transform: translate3d(-5%, -3%, 0) scale(0.96); }
+  to { transform: translate3d(9%, 10%, 0) scale(1.13); }
+}
+
+@keyframes portrait-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.55rem); }
+}
+
+@keyframes ring-revolve {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .button, #site-nav a { transition: transform var(--fast) var(--ease), background-color var(--fast); }
+  .button:active { transform: translateY(1px) scale(0.98); }
+  .hero[data-moving] .aurora span { animation: aurora-drift 4.8s ease-out both; }
+  .hero[data-moving] .aurora span + span { animation-direction: reverse; }
+  .hero[data-moving] .portrait-shell { animation: portrait-hover 4.8s ease-in-out both; }
+  .hero[data-moving] .portrait-ring::before { animation: ring-revolve 4.8s ease-out both; }
+  .project-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(108deg, transparent 27%, #ede0ff39 47%, transparent 66%);
+    transform: translateX(-105%);
+  }
+  .project-card:hover .project-art::after, .project-card:focus-within .project-art::after {
+    transform: translateX(105%);
+    transition: transform 0.85s var(--ease);
+  }
+}
+
+@media (forced-colors: active) {
+  .glass, .button, .graph-chip { border: 1px solid CanvasText; }
+  .graph-chip[aria-pressed="true"] { border: 2px solid Highlight; }
+  .diagram-wire { stroke: CanvasText; }
+  .diagram-arrow { fill: CanvasText; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .project-card:hover { transform: perspective(800px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle { display: none; }
+}

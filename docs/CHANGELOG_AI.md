@@ -1,5 +1,16 @@
 # AI change log
 
+## 2026-12-05 · Premium interactive portfolio
+
+- Rebuilt the semantic page with the original floating glass concept, aurora, portrait ring, pausable local icon strip, asymmetric illustrated projects, timeline, personal contact heading, and back-to-top link.
+- Split presentation and vanilla JS into local modules. Added prepaint theme/menu state, scroll/focus controls, bounded Web Animations, cached timeline geometry, motion-safe card tilt, and optional clipboard use.
+- Added source-pinned architecture diagrams and a simulated TodoSphere release flow, with responsive SVG, native buttons, discrete keyboard controls and descriptive fallbacks.
+- Added the allowlisted terminal with shared HTML/theme data, navigation, completion, session history, safe text output and focus behavior.
+- Prepared four inactive authentic media blocks, a keyboard image dialog, native video markup and optional resume link. Retained the existing SpendWise screenshot and portrait. Updated the social image and metadata.
+- Replaced legacy active CSS and theme files with V3 modules. Added the approved dev-only lockfile, full quality suite, local GitHub Pages subpath server, Lighthouse budgets and manual main-only Pages workflow.
+- Fixed the observed initial layout shift, the WebKit resize-observer delivery loop, skills landmark semantics and keyboard control focus through browser verification.
+- Updated project evidence and documented V3 design, interactions, activation, hosting, owner confirmations and verification.
+
 ## 2026-11-26 · Portfolio audit and redesign
 
 - `index.html` moves the four featured projects ahead of experience and education, replaces unsupported or outdated claims with evidence-backed summaries, preserves owner-provided employment and academic results, and adds native engineering disclosures, semantic navigation and sharing metadata.

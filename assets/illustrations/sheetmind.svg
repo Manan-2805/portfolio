@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+  <defs>
+    <linearGradient id="field" x2="1" y2="1"><stop stop-color="#30203f"/><stop offset="1" stop-color="#1a2240"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#c0acfa" opacity=".26"/></pattern>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#a488fa" stop-opacity=".3"/><stop offset="1" stop-color="#81d7e6" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <path fill="url(#field)" d="M0 0h640v300H0z"/>
+  <path fill="url(#dots)" d="M0 0h640v300H0z"/>
+  <g stroke="#a893e3" stroke-width="1.3" stroke-linejoin="round">
+    <path d="m120 181 252-77 151 47-249 77z" fill="#241b38"/>
+    <path d="m120 199 252-77 151 47-249 77z" fill="#241b38" opacity=".62"/>
+    <path d="m120 161 252-77 151 47-249 77z" fill="#211a36"/>
+    <path d="m120 139 252-77 151 47-249 77z" fill="url(#surface)"/>
+    <path d="m169 155 251-78m-202 93 251-78M183 120l151 47m-89-66 151 47m-88-66 151 47" fill="none" opacity=".72"/>
+  </g>
+  <path d="m244 120 66-20 50 16-65 20z" fill="#a589ee" fill-opacity=".5" stroke="#dbcaff" stroke-width="2"/>
+  <path d="M347 114c44-48 77-47 119-37" fill="none" stroke="#a4e8f0" stroke-width="2" stroke-dasharray="5 6"/>
+  <circle cx="467" cy="77" r="6" fill="#bff5fb"/>
+  <g fill="#ccb7ff"><circle cx="119" cy="139" r="3.5"/><circle cx="274" cy="245" r="3.5"/><circle cx="523" cy="109" r="3.5"/></g>
+</svg>

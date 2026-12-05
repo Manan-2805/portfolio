@@ -1,277 +1,418 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
-  <title>Manan Prajapati | Backend Developer</title>
-  <meta name="description" content="Manan Prajapati’s software engineering portfolio covering backend development, applied AI, full-stack applications and DevOps.">
+  <meta name="theme-color" content="#0d0c1d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f0fb" media="(prefers-color-scheme: light)">
+  <title>Manan Prajapati | Backend Developer, DevOps &amp; Applied AI</title>
+  <meta name="description" content="Manan Prajapati’s engineering portfolio. Explore backend systems, applied AI, and software delivery through four projects and interactive architecture demonstrations.">
   <link rel="canonical" href="https://manan-2805.github.io/portfolio/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Manan Prajapati | Backend Developer">
-  <meta property="og:description" content="Four engineering projects in applied AI, data analysis, personal finance and software delivery.">
+  <meta property="og:title" content="Manan Prajapati | Backend Developer, DevOps &amp; Applied AI">
+  <meta property="og:description" content="Manan Prajapati’s engineering portfolio. Explore backend systems, applied AI, and software delivery through four projects and interactive architecture demonstrations.">
   <meta property="og:url" content="https://manan-2805.github.io/portfolio/">
   <meta property="og:image" content="https://manan-2805.github.io/portfolio/assets/social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Manan Prajapati, backend developer. Applied AI and full-stack engineering.">
+  <meta property="og:image:alt" content="Manan Prajapati, Backend Developer, DevOps and Applied AI">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manan Prajapati | Backend Developer, DevOps &amp; Applied AI">
+  <meta name="twitter:description" content="Manan Prajapati’s engineering portfolio. Explore backend systems, applied AI, and software delivery through four projects and interactive architecture demonstrations.">
+  <meta name="twitter:image" content="https://manan-2805.github.io/portfolio/assets/social.jpg">
+  <meta name="twitter:image:alt" content="Manan Prajapati, Backend Developer, DevOps and Applied AI">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="theme.js" defer></script>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <script src="scripts/theme-bootstrap.js"></script>
+  <script type="module" src="scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Manan Prajapati",
+    "jobTitle": "Backend Developer",
+    "url": "https://manan-2805.github.io/portfolio/",
+    "sameAs": ["https://github.com/Manan-2805"]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <span class="monogram" aria-hidden="true">MP</span>
-        <span class="brand-name">Manan Prajapati</span>
-      </a>
-      <button class="theme-toggle" type="button" hidden aria-pressed="false">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20.7 15.1A9 9 0 0 1 8.9 3.3 9 9 0 1 0 20.7 15.1Z"/>
-        </svg>
-        Dark mode
-      </button>
-      <nav aria-label="Portfolio">
-        <ul class="nav-links">
+  <header class="site-header" id="site-header">
+    <div class="nav-shell glass">
+      <a class="wordmark" href="#main" aria-label="Manan Prajapati"><span class="monogram" aria-hidden="true">MP</span><span>Manan Prajapati</span></a>
+      <label class="theme-control" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg><span class="sr-only">Color theme</span>
+        <select id="theme-select"><option value="system">System</option><option value="dark">Dark</option><option value="light">Light</option></select>
+      </label>
+      <button class="menu-toggle button" type="button" aria-controls="site-nav" aria-expanded="false" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Menu</button>
+      <nav id="site-nav" aria-label="Portfolio">
+        <ul>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#pipeline">Pipeline</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#terminal">Terminal</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
+  <script src="scripts/navigation-bootstrap.js"></script>
 
-  <main id="main" class="wrap" tabindex="-1">
-    <section class="hero" id="top" aria-labelledby="name">
-      <div class="hero-copy">
-        <h1 id="name">Manan<br>Prajapati<span aria-hidden="true">.</span></h1>
-        <p class="hero-role">Backend Developer <span aria-hidden="true">/</span> Applied AI &amp; Full-Stack Engineering</p>
-        <p class="hero-intro">I build Python APIs and the applications around them. At Webosphere, I worked on QA automation, document Q&amp;A, and REST APIs. I’m interested in early-career backend and applied AI roles where I can work on problems like voice interaction, data analysis, and transactional workflows.</p>
-        <div class="actions">
-          <a class="button button-primary" href="#projects">Explore projects</a>
-          <a class="button" href="#contact">Get in touch</a>
+  <main id="main" tabindex="-1">
+    <section id="top" class="hero" aria-labelledby="name">
+      <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-greeting" data-hero-reveal>Hi, I’m</p>
+          <h1 id="name"><span data-hero-reveal>Manan</span> <span data-hero-reveal>Prajapati<span class="hero-period" aria-hidden="true">.</span></span></h1>
+          <p class="hero-role" data-hero-reveal>Backend Developer <span aria-hidden="true">|</span> DevOps &amp; Applied AI</p>
+          <p class="hero-intro" data-hero-reveal>I build Python and FastAPI backends, full-stack applications, and the workflows that test and ship them. My projects span voice assistants, local spreadsheet analysis, and container delivery with Docker and Kubernetes.</p>
+          <div class="hero-actions" data-hero-reveal>
+            <a class="button primary" href="#projects">Explore projects <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+            <a class="button secondary" href="#contact">Get in touch <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+            <!-- After owner approval and file upload, activate:
+            <a class="button secondary" href="assets/resume.pdf" id="resume-link" download>Download resume</a>
+            -->
+          </div>
         </div>
+        <figure class="hero-visual" data-hero-visual>
+          <span class="orbit orbit-outer" aria-hidden="true"></span>
+          <span class="orbit orbit-inner" aria-hidden="true"></span>
+          <span class="orbit-point point-top" aria-hidden="true"></span>
+          <span class="orbit-point point-bottom" aria-hidden="true"></span>
+          <div class="portrait-shell">
+            <div class="portrait-ring">
+              <img src="assets/portrait-320.webp" srcset="assets/portrait-320.webp 320w, assets/portrait-640.webp 640w"
+                sizes="(max-width: 42rem) 34vw, (max-width: 62rem) 26vw, 276px"
+                width="640" height="640" alt="Portrait of Manan Prajapati" fetchpriority="high">
+            </div>
+          </div>
+          <figcaption>Backends <span></span> Applied AI <span></span> Delivery</figcaption>
+        </figure>
       </div>
-      <figure class="portrait">
-        <img src="assets/portrait-320.webp" srcset="assets/portrait-320.webp 320w, assets/portrait-640.webp 640w"
-          sizes="(max-width: 42rem) 8rem, (max-width: 60rem) 15rem, 18rem" width="640" height="640"
-          alt="Portrait of Manan Prajapati" fetchpriority="high">
-      </figure>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">Featured projects</h2>
+    <section class="technology wrap" aria-labelledby="technology-title">
+      <div class="technology-heading">
+        <h2 id="technology-title">Tools behind the work</h2>
+        <button class="motion-toggle button" type="button" aria-pressed="false" hidden>Pause technology strip</button>
       </div>
+      <section class="technology-viewport" tabindex="0" aria-label="Technology logos">
+        <ul class="tech-list">
+          <li><img src="assets/technologies/python.svg" width="22" height="22" alt=""><span>Python</span></li><li><img src="assets/technologies/fastapi.svg" width="22" height="22" alt=""><span>FastAPI</span></li><li><img src="assets/technologies/typescript.svg" width="22" height="22" alt=""><span>TypeScript</span></li><li><img src="assets/technologies/javascript.svg" width="22" height="22" alt=""><span>JavaScript</span></li><li><img src="assets/technologies/react.svg" width="22" height="22" alt=""><span>React</span></li><li><img src="assets/technologies/postgresql.svg" width="22" height="22" alt=""><span>PostgreSQL</span></li><li><img src="assets/technologies/redis.svg" width="22" height="22" alt=""><span>Redis</span></li><li><img src="assets/technologies/docker.svg" width="22" height="22" alt=""><span>Docker</span></li><li><img src="assets/technologies/kubernetes.svg" width="22" height="22" alt=""><span>Kubernetes</span></li><li><img src="assets/technologies/githubactions.svg" width="22" height="22" alt=""><span>GitHub Actions</span></li><li><img src="assets/technologies/celery.svg" width="22" height="22" alt=""><span>Celery</span></li><li><img src="assets/technologies/duckdb.svg" width="22" height="22" alt=""><span>DuckDB</span></li><li><img src="assets/technologies/electron.svg" width="22" height="22" alt=""><span>Electron</span></li><li><img src="assets/technologies/ollama.svg" width="22" height="22" alt=""><span>Ollama</span></li><li><img src="assets/technologies/pytest.svg" width="22" height="22" alt=""><span>pytest</span></li><li><img src="assets/technologies/playwright.svg" width="22" height="22" alt=""><span>Playwright</span></li><li><img src="assets/technologies/prometheus.svg" width="22" height="22" alt=""><span>Prometheus</span></li>
+        </ul>
+      </section>
+    </section>
 
+    <section id="projects" class="wrap section" aria-labelledby="projects-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="projects-title">Featured engineering projects</h2>
+        <p>Voice-first commerce, spreadsheet analysis, personal finance, and a container release lab.</p>
+      </div>
       <div class="project-grid">
-        <article class="project glass" aria-labelledby="grocerygenie">
-          <div class="project-meta">
-            <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11v1a6.5 6.5 0 0 0 13 0v-1M12 18.5V22m-3 0h6"/>
-            </svg>
-            Applied AI &amp; Voice Engineering
-          </div>
-          <h3 id="grocerygenie">GroceryGenie</h3>
-          <p class="project-intro">A grocery marketplace prototype where customers can shop and sellers can manage their stores through the web UI or a shared text and voice assistant.</p>
-          <p class="project-flow"><span>Microphone</span><span>Local speech</span><span>Assistant tools</span></p>
-          <ul class="highlights">
-            <li>Hands-free English conversation after entering Voice Mode, with browser audio capture, local transcription, and spoken replies.</li>
-            <li>Shared text and voice conversations carry context through follow-up questions and preview changes for confirmation.</li>
-            <li>Simulated multi-seller checkout commits stock changes and seller fulfillment records in one database transaction.</li>
+
+      <article class="project-card grocerygenie glass" id="grocerygenie" aria-labelledby="grocerygenie-name" data-project="grocerygenie" data-tilt data-reveal>
+        <figure class="project-art">
+          <img src="assets/illustrations/grocerygenie.svg" width="640" height="300" alt="" loading="lazy" decoding="async">
+          <figcaption><span>Architecture illustration</span><span>Microphone → speech → tools → marketplace</span></figcaption>
+        </figure>
+        <div class="project-copy">
+          <div class="project-context"><span>Applied AI &amp; voice</span><span class="project-status">Marketplace prototype</span></div>
+          <h3 id="grocerygenie-name">GroceryGenie</h3>
+          <p class="project-intro">A grocery marketplace with a hands-free assistant for shopping and seller tasks.</p>
+          <ul class="project-highlights">
+            <li>Browser audio moves over WebSockets for local transcription and spoken replies.</li><li>Text and voice share conversation state. Typed tools preview changes before confirmation.</li><li>Simulated checkout commits stock, orders, and seller fulfillment together.</li>
           </ul>
-          <p class="stack">FastAPI · React · PostgreSQL · WebSockets · Canary / Piper</p>
-          <details>
+          <ul class="tags" aria-label="Technologies">
+            <li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Canary</li><li>Piper</li>
+          </ul>
+          <details class="project-details">
             <summary>Engineering details<span class="sr-only"> for GroceryGenie</span></summary>
-            <div class="detail-body">
-              <p>AudioWorklet capture streams to a WebSocket. Listening resumes after playback ends. The assistant routes common requests locally and can use a configured OpenAI-compatible cloud planner for broader requests. Typed tools reuse marketplace operations for catalog, cart, inventory, and fulfillment.</p>
-              <p>Voice Mode uses local Canary transcription and Piper speech synthesis once the speech assets are installed.</p>
-            </div>
+            <p>Voice Mode uses AudioWorklet capture. Listening resumes after playback. The same assistant handles text and voice, using local commands or a configured hosted planner. Marketplace writes reuse the same transactional operations.</p>
           </details>
-          <a class="source-link" href="https://github.com/Manan-2805/GroceryGenie">View GroceryGenie on GitHub</a>
-        </article>
-
-        <article class="project glass" aria-labelledby="sheetmind">
-          <div class="project-meta">
-            <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-18 5h18M10 9v11m5-11v11"/>
-            </svg>
-            AI &amp; Data Engineering
-          </div>
-          <h3 id="sheetmind">SheetMind</h3>
-          <p class="project-intro">A desktop app for asking questions about Excel and CSV data, with a separate website for documentation and installer downloads.</p>
-          <p class="project-flow"><span>Workbook</span><span>Generated SQL</span><span>Table or chart</span></p>
-          <ul class="highlights">
-            <li>The Electron app runs a local FastAPI process and imports workbook sheets into DuckDB for analysis.</li>
-            <li>Desktop chat integrates OpenAI-compatible providers or a separately configured Ollama model for SQL generation.</li>
-            <li>Query results can be saved, visualized, or exported. The web app uses a separate FastAPI and PostgreSQL stack.</li>
+          <a class="source-link" href="https://github.com/Manan-2805/GroceryGenie">View GroceryGenie on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <!-- Activate when authentic GroceryGenie media has been reviewed.
+          <section class="project-media" data-project-media aria-label="GroceryGenie screenshots and demonstration">
+            <figure>
+              <a href="assets/projects/grocerygenie/screenshot-01.webp" data-enlarge>
+                <img src="assets/projects/grocerygenie/screenshot-01.webp" width="1440" height="900" alt="GroceryGenie application screenshot" loading="lazy">
+              </a>
+              <figcaption>Replace with the verified screenshot caption.</figcaption>
+            </figure>
+            <video controls playsinline preload="none" poster="assets/projects/grocerygenie/poster.webp" aria-label="GroceryGenie demonstration">
+              <source src="assets/projects/grocerygenie/demo.webm" type="video/webm">
+              <source src="assets/projects/grocerygenie/demo.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="assets/projects/grocerygenie/demo.en.vtt" default>
+              <a href="assets/projects/grocerygenie/demo.mp4">Download the GroceryGenie recording</a>
+            </video>
+          </section>
+          -->
+        </div>
+      </article>
+      <article class="project-card sheetmind glass" id="sheetmind" aria-labelledby="sheetmind-name" data-project="sheetmind" data-tilt data-reveal>
+        <figure class="project-art">
+          <img src="assets/illustrations/sheetmind.svg" width="640" height="300" alt="" loading="lazy" decoding="async">
+          <figcaption><span>Architecture illustration</span><span>Workbook → model → SQL checks → DuckDB</span></figcaption>
+        </figure>
+        <div class="project-copy">
+          <div class="project-context"><span>AI &amp; data engineering</span><span class="project-status">Testing &amp; optimization</span></div>
+          <h3 id="sheetmind-name">SheetMind</h3>
+          <p class="project-intro">A desktop workspace for asking questions about spreadsheets and turning results into charts.</p>
+          <ul class="project-highlights">
+            <li>Electron starts a local FastAPI process, where imported worksheets and CSV data live in DuckDB.</li><li>A configured Ollama or OpenAI-compatible provider proposes SQL. The desktop service checks and runs supported queries.</li><li>The separate website serves documentation and installer downloads.</li>
           </ul>
-          <p class="stack">Electron · React · FastAPI · DuckDB · PostgreSQL · Ollama</p>
-          <details>
+          <ul class="tags" aria-label="Technologies">
+            <li>Electron</li><li>React</li><li>FastAPI</li><li>DuckDB</li><li>Ollama</li>
+          </ul>
+          <details class="project-details">
             <summary>Engineering details<span class="sr-only"> for SheetMind</span></summary>
-            <div class="detail-body">
-              <p>The desktop backend parses generated SQL and restricts supported query paths. Workbook editing uses structured operations. The web app serves product guides and whichever installer files are staged. The repository includes Windows and Linux packaging scripts.</p>
-            </div>
+            <p>The desktop app also supports workbook drafts, saved queries, dashboards, and exports. The web stack runs a separate FastAPI service with PostgreSQL. Local model use requires setup. Packaging support varies by platform and build.</p>
           </details>
-          <a class="source-link" href="https://github.com/Manan-2805/SheetMind">View SheetMind on GitHub</a>
-        </article>
-
-        <article class="project glass" aria-labelledby="spendwise">
-          <div class="project-meta">
-            <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V7m18 6h-5a2 2 0 0 0 0 4h5"/>
-            </svg>
-            Backend &amp; Full-Stack Engineering
-          </div>
-          <h3 id="spendwise">SpendWise</h3>
-          <p class="project-intro">A personal finance app for tracking income and expenses, organizing categories, and reviewing monthly spending.</p>
-          <a class="project-shot" href="assets/spendwise-dashboard.webp">
-            <img src="assets/spendwise-dashboard.webp" width="960" height="804" loading="lazy" decoding="async"
-              alt="Open the SpendWise dashboard screenshot showing monthly totals and category spending">
-          </a>
-          <ul class="highlights">
-            <li>A React dashboard shows monthly summaries and category breakdowns alongside a filterable transaction ledger.</li>
-            <li>FastAPI separates HTTP routes, business logic, and database queries. PostgreSQL stores account and transaction data.</li>
-            <li>Celery handles jobs such as account email delivery, with Redis backing the queue and report cache.</li>
+          <a class="source-link" href="https://github.com/Manan-2805/SheetMind">View SheetMind on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <!-- Activate when authentic SheetMind media has been reviewed.
+          <section class="project-media" data-project-media aria-label="SheetMind screenshots and demonstration">
+            <figure>
+              <a href="assets/projects/sheetmind/screenshot-01.webp" data-enlarge>
+                <img src="assets/projects/sheetmind/screenshot-01.webp" width="1440" height="900" alt="SheetMind application screenshot" loading="lazy">
+              </a>
+              <figcaption>Replace with the verified screenshot caption.</figcaption>
+            </figure>
+            <video controls playsinline preload="none" poster="assets/projects/sheetmind/poster.webp" aria-label="SheetMind demonstration">
+              <source src="assets/projects/sheetmind/demo.webm" type="video/webm">
+              <source src="assets/projects/sheetmind/demo.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="assets/projects/sheetmind/demo.en.vtt" default>
+              <a href="assets/projects/sheetmind/demo.mp4">Download the SheetMind recording</a>
+            </video>
+          </section>
+          -->
+        </div>
+      </article>
+      <article class="project-card spendwise glass" id="spendwise" aria-labelledby="spendwise-name" data-project="spendwise" data-tilt data-reveal>
+        <figure class="project-art">
+          <img src="assets/illustrations/spendwise.svg" width="640" height="300" alt="" loading="lazy" decoding="async">
+          <figcaption><span>Architecture illustration</span><span>React → FastAPI → services → PostgreSQL</span></figcaption>
+        </figure>
+        <div class="project-copy">
+          <div class="project-context"><span>Backend &amp; full-stack engineering</span><span class="project-status">Implementation complete</span></div>
+          <h3 id="spendwise-name">SpendWise</h3>
+          <p class="project-intro">A personal finance app for recording income and expenses and understanding monthly spending.</p>
+          <ul class="project-highlights">
+            <li>A React dashboard and filterable ledger read categorized transactions from a FastAPI service.</li><li>Services and repositories separate business rules from PostgreSQL queries.</li><li>Redis caches reports and backs Celery worker jobs. The stabilization branch adds a PostgreSQL email outbox.</li>
           </ul>
-          <p class="stack">FastAPI · React · PostgreSQL · Redis · Celery · Docker</p>
-          <details>
+          <ul class="tags" aria-label="Technologies">
+            <li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Redis</li><li>Celery</li>
+          </ul>
+          <details class="project-details">
             <summary>Engineering details<span class="sr-only"> for SpendWise</span></summary>
-            <div class="detail-body">
-              <p>The API supports sign-in, email verification, and password resets. Docker configurations package the frontend and API, with workers and PostgreSQL migrations in the stack. The repository includes API integration tests, browser scenarios, and a disposable database restore drill.</p>
-            </div>
+            <p>The stabilization branch persists account email jobs alongside account changes. A worker claims pending jobs and retries eligible failures. Its verification report covers disposable PostgreSQL, browser tests, Docker smoke tests, and a restore drill.</p>
           </details>
-          <a class="source-link" href="https://github.com/Manan-2805/SpendWise">View SpendWise on GitHub</a>
-        </article>
-
-        <article class="project glass" aria-labelledby="todosphere">
-          <div class="project-meta">
-            <svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="8" y="3" width="8" height="5" rx="1"/><rect x="2.5" y="16" width="8" height="5" rx="1"/><rect x="13.5" y="16" width="8" height="5" rx="1"/><path d="M12 8v4m-5.5 4v-4h11v4"/>
-            </svg>
-            DevOps &amp; Software Engineering
-          </div>
-          <h3 id="todosphere">TodoSphere</h3>
-          <p class="project-intro">A task manager with deadlines, status changes, attachments, and an audit trail, packaged with a local Kubernetes delivery setup.</p>
-          <p class="project-flow"><span>Checks</span><span>Container images</span><span>KinD manifests</span></p>
-          <ul class="highlights">
-            <li>Signed-in users can manage tasks and deadlines. A background scheduler marks overdue tasks as missed.</li>
-            <li>PostgreSQL commits task changes with their audit records. Redis caches task reads, and LocalStack simulates S3 storage.</li>
-            <li>GitHub Actions defines automated checks and GHCR image builds. KinD manifests define blue-green slots and Prometheus is configured for local metrics.</li>
+          <a class="source-link" href="https://github.com/Manan-2805/SpendWise">View SpendWise on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <!-- Activate when authentic SpendWise media has been reviewed.
+          <section class="project-media" data-project-media aria-label="SpendWise screenshots and demonstration">
+            <figure>
+              <a href="assets/spendwise-dashboard.webp" data-enlarge>
+                <img src="assets/spendwise-dashboard.webp" width="960" height="804" alt="SpendWise application screenshot" loading="lazy">
+              </a>
+              <figcaption>Replace with the verified screenshot caption.</figcaption>
+            </figure>
+            <video controls playsinline preload="none" poster="assets/projects/spendwise/poster.webp" aria-label="SpendWise demonstration">
+              <source src="assets/projects/spendwise/demo.webm" type="video/webm">
+              <source src="assets/projects/spendwise/demo.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="assets/projects/spendwise/demo.en.vtt" default>
+              <a href="assets/projects/spendwise/demo.mp4">Download the SpendWise recording</a>
+            </video>
+          </section>
+          -->
+        </div>
+      </article>
+      <article class="project-card todosphere glass" id="todosphere" aria-labelledby="todosphere-name" data-project="todosphere" data-tilt data-reveal>
+        <figure class="project-art">
+          <img src="assets/illustrations/todosphere.svg" width="640" height="300" alt="" loading="lazy" decoding="async">
+          <figcaption><span>Architecture illustration</span><span>Checks → signed images → KinD → release gate</span></figcaption>
+        </figure>
+        <div class="project-copy">
+          <div class="project-context"><span>DevOps &amp; software delivery</span><span class="project-status">Implementation complete</span></div>
+          <h3 id="todosphere-name">TodoSphere</h3>
+          <p class="project-intro">A task manager that also demonstrates how an application moves from a pull request to a qualified container release.</p>
+          <ul class="project-highlights">
+            <li>Task changes and their audit records commit together. A background scheduler handles deadlines.</li><li>The delivery pipeline publishes scanned candidate images to GHCR and verifies their digests in hosted KinD.</li><li>A signed lab result gates the main pull request. Routing rollback is implemented and fixture-tested.</li>
           </ul>
-          <p class="stack">FastAPI · React · PostgreSQL · Redis · Docker · Kubernetes</p>
-          <details>
+          <ul class="tags" aria-label="Technologies">
+            <li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li>
+          </ul>
+          <details class="project-details">
             <summary>Engineering details<span class="sr-only"> for TodoSphere</span></summary>
-            <div class="detail-body">
-              <p>Docker Compose defines app, infrastructure, and test environments. The repository includes unit and integration tests and a browser scenario. The deployment workflow switches Kubernetes Service selectors between slots. The project presents that configuration as a local delivery example.</p>
-            </div>
+            <p>The lab exercises browsers, bounded load, autoscaling, and Prometheus. LocalStack simulates S3. Fresh-cluster verification exercises first activation. A two-release rehearsal is needed to measure continuity during cutover.</p>
           </details>
-          <a class="source-link" href="https://github.com/Manan-2805/To-Do-Application">View TodoSphere on GitHub</a>
-        </article>
+          <a class="source-link" href="https://github.com/Manan-2805/TodoSphere">View TodoSphere on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <!-- Activate when authentic TodoSphere media has been reviewed.
+          <section class="project-media" data-project-media aria-label="TodoSphere screenshots and demonstration">
+            <figure>
+              <a href="assets/projects/todosphere/screenshot-01.webp" data-enlarge>
+                <img src="assets/projects/todosphere/screenshot-01.webp" width="1440" height="900" alt="TodoSphere application screenshot" loading="lazy">
+              </a>
+              <figcaption>Replace with the verified screenshot caption.</figcaption>
+            </figure>
+            <video controls playsinline preload="none" poster="assets/projects/todosphere/poster.webp" aria-label="TodoSphere demonstration">
+              <source src="assets/projects/todosphere/demo.webm" type="video/webm">
+              <source src="assets/projects/todosphere/demo.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="assets/projects/todosphere/demo.en.vtt" default>
+              <a href="assets/projects/todosphere/demo.mp4">Download the TodoSphere recording</a>
+            </video>
+          </section>
+          -->
+        </div>
+      </article>
       </div>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <h2 id="skills-title">Technical skills</h2>
+    <section id="architecture" class="wrap section" aria-labelledby="architecture-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="architecture-title">Follow a request</h2>
+        <p>Trace how each project moves data. Pick a component or play a flow.</p>
       </div>
-      <dl class="skills glass">
-        <div><dt>Programming</dt><dd>Python, TypeScript, JavaScript, SQL</dd></div>
-        <div><dt>Backend &amp; APIs</dt><dd>FastAPI, REST APIs, WebSockets, Celery</dd></div>
-        <div><dt>Data engineering</dt><dd>PostgreSQL, DuckDB, Redis, SQLAlchemy, Alembic</dd></div>
-        <div><dt>Applied AI &amp; speech</dt><dd>LLM integration, structured tool calling, retrieval-augmented generation, Ollama, ASR and TTS</dd></div>
-        <div><dt>Frontend &amp; desktop</dt><dd>React, Vite, Electron, HTML, CSS</dd></div>
-        <div><dt>DevOps &amp; infrastructure</dt><dd>Docker Compose, GitHub Actions, Kubernetes with KinD, LocalStack, Prometheus</dd></div>
-        <div><dt>Testing &amp; quality</dt><dd>pytest, Playwright, API integration tests, browser automation</dd></div>
+      <div class="demo glass" data-architecture-ui hidden></div>
+      <details class="flow-reference" open data-fallback>
+        <summary>Architecture flow outlines</summary>
+        <ul>
+          <li><strong>GroceryGenie.</strong> Browser audio reaches local speech recognition over WebSockets. A shared assistant runs typed tools and returns a spoken reply.</li>
+          <li><strong>SheetMind.</strong> Electron starts a local API. A configured model proposes SQL, the app checks it, and DuckDB queries imported tables. The separate web app provides documentation and downloads.</li>
+          <li><strong>SpendWise.</strong> A React form posts to FastAPI. Services use repositories to commit the transaction in PostgreSQL and return the result to the dashboard.</li>
+          <li><strong>TodoSphere.</strong> An authenticated task update reaches the service layer. PostgreSQL commits the task and its audit record together.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="pipeline" class="wrap section" aria-labelledby="pipeline-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="pipeline-title">From commit to candidate</h2>
+        <p>Explore TodoSphere’s delivery workflow, from pull request checks to a signed KinD lab result.</p>
+      </div>
+      <div class="demo pipeline glass" data-pipeline-ui hidden></div>
+      <details class="flow-reference" open data-fallback>
+        <summary>Pipeline flow outline</summary>
+        <ol>
+          <li>Read-only PR checks verify frontend and backend quality and PostgreSQL/Redis integration.</li>
+          <li>A development merge triggers same-commit checks, then candidate image builds and scans.</li>
+          <li>The workflow publishes the images to GHCR and attests the digest record.</li>
+          <li>A disposable KinD lab verifies the digests, migration, standby readiness, and the trial route.</li>
+          <li>The signed lab evidence gates the main PR. If verification fails after switching, the rollout code restores prior routing when available.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="skills" class="wrap section" aria-labelledby="skills-title">
+      <div class="section-heading" data-reveal><h2 id="skills-title">Technical skills</h2></div>
+      <dl class="skills-grid glass" data-skills>
+        <div><dt><img src="assets/technologies/python.svg" width="30" height="30" alt="" loading="lazy">Programming</dt><dd>Python, TypeScript, JavaScript, and SQL.</dd></div>
+        <div><dt><img src="assets/technologies/fastapi.svg" width="30" height="30" alt="" loading="lazy">Backend &amp; APIs</dt><dd>FastAPI REST and WebSocket services. .NET Core REST API work at Webosphere.</dd></div>
+        <div><dt><img src="assets/technologies/postgresql.svg" width="30" height="30" alt="" loading="lazy">Databases &amp; caching</dt><dd>PostgreSQL transactions, Redis caching, and DuckDB analytics in SheetMind.</dd></div>
+        <div><dt><img src="assets/technologies/docker.svg" width="30" height="30" alt="" loading="lazy">DevOps &amp; infrastructure</dt><dd>Docker, GitHub Actions, Kubernetes with KinD, and Prometheus in TodoSphere.</dd></div>
+        <div><dt><img src="assets/technologies/ollama.svg" width="30" height="30" alt="" loading="lazy">Applied AI &amp; speech</dt><dd>Configured LLMs, retrieval-based Q&amp;A, typed tools, local speech recognition and synthesis.</dd></div>
+        <div><dt><img src="assets/technologies/electron.svg" width="30" height="30" alt="" loading="lazy">Frontend &amp; desktop</dt><dd>React and TypeScript for application UIs, with Electron for SheetMind.</dd></div>
+        <div><dt><img src="assets/technologies/playwright.svg" width="30" height="30" alt="" loading="lazy">Testing &amp; quality</dt><dd>pytest integration tests and Playwright browser automation.</dd></div>
+        <div><dt><img src="assets/technologies/celery.svg" width="30" height="30" alt="" loading="lazy">Background processing</dt><dd>Celery account and maintenance jobs in SpendWise.</dd></div>
       </dl>
     </section>
 
-    <div class="background-grid section" id="timeline">
-      <section id="experience" aria-labelledby="experience-title">
-        <div class="section-heading">
-          <h2 id="experience-title">Experience</h2>
+    <section id="experience" class="wrap section" aria-labelledby="experience-title">
+      <div class="section-heading" data-reveal><h2 id="experience-title">Professional experience</h2></div>
+      <article class="experience glass" data-experience data-reveal>
+        <div class="experience-brand">
+          <span class="experience-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg></span>
+          <div>
+            <p class="experience-date"><time datetime="2024-11">November 2024</time> – <time datetime="2026-04">April 2026</time></p>
+            <h3>Webosphere</h3>
+            <p class="experience-role">Software Professional Intern to Associate</p>
+            <p class="muted">Ahmedabad</p>
+          </div>
         </div>
-        <article class="background-card glass">
-          <p class="entry-date"><time datetime="2024-11">Nov 2024</time> – <time datetime="2026-04">Apr 2026</time></p>
-          <h3>Webosphere</h3>
-          <p class="entry-role">Software Professional Intern, then Associate</p>
-          <p class="entry-location">Ahmedabad</p>
-          <ul class="highlights">
-            <li>Worked on Playwright-based QA automation.</li>
-            <li>Contributed to a retrieval-based chatbot with voice Q&amp;A and to passive liveness features for face authentication.</li>
-            <li>Helped restructure REST APIs in .NET Core.</li>
-          </ul>
-        </article>
-      </section>
+        <ul>
+          <li>Worked on Playwright-based QA automation.</li>
+          <li>Contributed to retrieval-based document Q&amp;A, voice interaction, and passive liveness features.</li>
+          <li>Helped restructure REST APIs in .NET Core.</li>
+        </ul>
+      </article>
+    </section>
 
-      <section id="education" aria-labelledby="education-title">
-        <div class="section-heading">
-          <h2 id="education-title">Education</h2>
-        </div>
-        <div class="background-card glass">
-          <article class="education-item">
-            <p class="entry-date">2022 – 2026</p>
-            <h3>B.Tech in Computer Science</h3>
-            <p>L.J. Institute of Engineering &amp; Technology</p>
-            <p>Course requirements completed. Final CGPI: 8.54.</p>
-          </article>
-          <article class="education-item">
-            <p class="entry-date">2022</p>
-            <h3>12th Standard, Science</h3>
-            <p>Shree Swaminarayan Science School, Bhuj</p>
-            <p>89.08 percentile</p>
-          </article>
-          <article class="education-item">
-            <p class="entry-date">2020</p>
-            <h3>10th Standard</h3>
-            <p>Shree Swaminarayan School, Bhuj</p>
-            <p>98.89%</p>
-          </article>
-        </div>
-      </section>
-    </div>
+    <section id="journey" class="wrap section journey" aria-labelledby="journey-title">
+      <div class="section-heading" data-reveal><h2 id="journey-title">A thread through time</h2></div>
+      <ol class="timeline" data-timeline>
+        <li class="milestone" data-education><time datetime="2020">2020</time><div class="milestone-card glass" data-reveal>
+          <h3>10th Standard</h3><p>Shree Swaminarayan School, Bhuj</p><p>98.89%</p>
+        </div></li>
+        <li class="milestone" data-education><time datetime="2022">2022</time><div class="milestone-card glass" data-reveal>
+          <h3>12th Standard, Science</h3><p>Shree Swaminarayan Science School, Bhuj</p><p>89.08 percentile</p>
+        </div></li>
+        <li class="milestone" data-education><time datetime="2022">2022–2026</time><div class="milestone-card glass" data-reveal>
+          <h3>B.Tech in Computer Science</h3><p>L.J. Institute of Engineering &amp; Technology</p><p>Course requirements completed. Final CGPI: 8.54.</p>
+        </div></li>
+        <li class="milestone"><time datetime="2024-11">2024–2026</time><div class="milestone-card glass" data-reveal>
+          <h3>Webosphere</h3><p>Software Professional Intern to Associate</p><a href="#experience">Read the work summary</a>
+        </div></li>
+      </ol>
+    </section>
 
-    <section class="section" id="experiments" aria-labelledby="experiments-title">
-      <div class="section-heading">
-        <h2 id="experiments-title">Additional projects &amp; experiments</h2>
-      </div>
-      <div class="experiments glass">
-        <article>
-          <h3><a href="https://github.com/Manan-2805/AirDraw">AirDraw</a></h3>
-          <p>A webcam drawing experiment built with Python, OpenCV, and MediaPipe. It maps hand gestures to strokes and uses EasyOCR to read handwriting.</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/Manan-2805/nexdoc">Nexara AI</a></h3>
-          <p>A document workflow prototype with a React frontend and FastAPI routes for workspaces, roles, documents, forms, and workflows. The repository is named NexDoc.</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/Manan-2805/InsightHub">InsightHub</a></h3>
-          <p>A FastAPI and React prototype exploring document libraries and knowledge-base indexing.</p>
-        </article>
+    <section id="experiments" class="wrap section" aria-labelledby="experiments-title">
+      <div class="section-heading" data-reveal><h2 id="experiments-title">Projects &amp; experiments</h2></div>
+      <div class="experiment-grid">
+        <article class="experiment glass" data-reveal><span>Computer vision experiment</span><h3><a href="https://github.com/Manan-2805/AirDraw">AirDraw</a></h3><p>Webcam gestures become strokes. OpenCV and MediaPipe handle motion and EasyOCR reads handwriting.</p></article>
+        <article class="experiment glass" data-reveal><span>Document workflow prototype</span><h3><a href="https://github.com/Manan-2805/nexdoc">Nexara AI</a></h3><p>A React and FastAPI prototype for documents, forms, workspaces, and roles, in the NexDoc repository.</p></article>
+        <article class="experiment glass" data-reveal><span>Knowledge-base prototype</span><h3><a href="https://github.com/Manan-2805/InsightHub">InsightHub</a></h3><p>A FastAPI and React experiment with document libraries and knowledge-base indexing.</p></article>
       </div>
     </section>
 
-    <section class="section contact glass" id="contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title">Get in touch</h2>
-        <p>I’m interested in early-career backend, applied AI, and full-stack software engineering roles.</p>
+    <section id="terminal" class="wrap section" aria-labelledby="terminal-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="terminal-title">Developer terminal</h2>
+        <p>A local portfolio simulation. Type a command or start with a shortcut.</p>
       </div>
-      <div class="contact-links">
-        <a href="mailto:mananprajapati2805@gmail.com">mananprajapati2805@gmail.com</a>
-        <a href="https://github.com/Manan-2805">GitHub profile</a>
+      <div class="terminal glass" data-terminal hidden>
+        <div class="terminal-bar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg> <span>Portfolio shell</span><span>Local simulation</span></div>
+        <div class="terminal-output" tabindex="0" role="log" aria-label="Terminal output"></div>
+        <form class="terminal-form" autocomplete="off">
+          <span aria-hidden="true">$</span>
+          <label class="sr-only" for="command">Portfolio command</label>
+          <input id="command" name="command" maxlength="280" type="text" autocapitalize="none" spellcheck="false" aria-describedby="terminal-keys">
+          <button class="button" type="submit">Run</button>
+        </form>
+        <p class="terminal-keys" id="terminal-keys">Use Up or Down for history. Tab completes a matching command.</p>
+        <div class="terminal-shortcuts" role="group" aria-label="Suggested commands"></div>
+      </div>
+      <p class="flow-reference" data-fallback>The terminal needs JavaScript. You can still browse the <a href="#projects">projects</a>, <a href="#skills">skills</a>, and <a href="#contact">contact links</a>.</p>
+    </section>
+
+    <section id="contact" class="wrap section contact" aria-labelledby="contact-title">
+      <div class="contact-inner glass" data-reveal>
+        <div><h2 id="contact-title">Let’s build something remarkable.</h2><p>I’m interested in backend, DevOps, and applied AI work.</p></div>
+        <div class="contact-methods">
+          <a class="contact-email" href="mailto:mananprajapati2805@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>mananprajapati2805@gmail.com</span></a>
+          <div class="contact-actions">
+            <a class="button" data-github-link href="https://github.com/Manan-2805"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 7v10M18 8a7 7 0 0 1-7 7H6"/></svg> GitHub</a>
+            <a class="button" href="https://linkedin.com/in/manan-prajapati-12475a307"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg> LinkedIn</a>
+            <button class="button" data-copy-email type="button" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Copy email</button>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer wrap">
+  <footer class="wrap footer">
     <p>© 2026 Manan Prajapati</p>
-    <a href="#top">Back to top</a>
+    <p>Crafted with precision and care.</p>
+    <a class="footer-top" href="#main">Back to top <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    <a class="floating-top glass" href="#main" aria-label="Back to top" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
   </footer>
 </body>
 </html>
