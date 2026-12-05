@@ -71,6 +71,7 @@ test('desktop anchors, skip navigation, details, and back to top', async ({ page
     await disclosure.locator('summary').focus();
     await page.keyboard.press('Enter');
     await expect(disclosure).toHaveJSProperty('open', true);
+    await expect(disclosure.locator('p')).toBeVisible();
     await page.keyboard.press('Space');
     await expect(disclosure).toHaveJSProperty('open', false);
   }
@@ -107,6 +108,14 @@ test('mobile menu dismissal, focus, link closure and nine responsive widths', as
   for (const width of widths) {
     await page.setViewportSize({ width, height: 850 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    const cardSizes = await page.locator('[data-project]').evaluateAll((cards) => cards.map((card) => {
+      const { width, height } = card.getBoundingClientRect();
+      return [width, height];
+    }));
+    for (const [cardWidth, cardHeight] of cardSizes) {
+      expect(Math.abs(cardWidth - cardSizes[0][0])).toBeLessThan(1);
+      expect(Math.abs(cardHeight - cardSizes[0][1])).toBeLessThan(1);
+    }
     const title = page.locator('h1');
     const box = await title.boundingBox();
     expect(box.x + box.width).toBeLessThanOrEqual(width);

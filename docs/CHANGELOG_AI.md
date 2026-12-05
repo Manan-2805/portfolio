@@ -31,3 +31,7 @@
 ## Palette refresh
 
 - Recolored both themes with warm neutrals, muted teal and amber. Updated glass tints, control and focus colors, project illustrations, portrait rim, favicon, social preview, and browser theme colors.
+
+## Featured project cards
+
+- Matched the four card widths and closed heights at desktop and mobile sizes. Open disclosures can grow naturally. Extended the responsive check to measure every card.

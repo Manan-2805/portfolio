@@ -1,4 +1,6 @@
 .project-card {
+  display: flex;
+  flex-direction: column;
   position: relative;
   overflow: clip;
   border-radius: var(--radius-lg);
@@ -20,7 +22,7 @@
   font-weight: 600;
 }
 
-.project-copy { display: grid; gap: 0.7rem; padding: clamp(0.88rem, 2.6vw, 1.55rem); }
+.project-copy { display: flex; flex: 1; flex-direction: column; gap: 0.7rem; padding: clamp(0.88rem, 2.6vw, 1.55rem); }
 
 .project-context {
   display: flex;
@@ -45,6 +47,7 @@
 }
 
 .project-highlights li::marker, .experience li::marker { color: var(--accent); }
+.project-highlights { flex: 1; align-content: start; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0.3rem 0; padding: 0; }
 .tags li { border: 1px solid var(--line); border-radius: 2rem; padding: 0.13rem 0.5rem; font-size: 0.79rem; color: var(--accent); background: var(--tint); font-weight: 650; }
@@ -57,7 +60,7 @@
 }
 
 .project-details p { padding: 0.1rem 0 0.65rem; color: var(--muted); }
-.source-link { display: inline-flex; align-items: center; justify-self: start; gap: 0.35rem; min-block-size: 2.75rem; font-weight: 650; }
+.source-link { display: inline-flex; align-items: center; align-self: start; gap: 0.35rem; min-block-size: 2.75rem; font-weight: 650; }
 
 .demo { display: grid; border-radius: var(--radius-lg); overflow: clip; }
 .demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem 1rem; padding: 0.9rem clamp(0.8rem, 2.5vw, 1.4rem); border-bottom: 1px solid var(--line); background: var(--material-raised); }
