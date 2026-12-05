@@ -19,3 +19,15 @@
 - `assets/` replaces the oversized portrait with responsive copies of the same photo and adds a real SpendWise screenshot, a favicon, and a social card derived from the portrait.
 - `tests/check.py` and `tests/browser.mjs` check structure, links, assets, metadata, browser interactions and accessibility. `.github/workflows/check.yml` runs package-free checks on pushes and pull requests.
 - `docs/` records source revisions, evidence limits, personal details that need confirmation, and portfolio verification.
+
+## 2026-12-05 · Optical material audit
+
+- Added a shared material stylesheet and a geometry-aware SVG backdrop renderer with local displacement maps. Floating navigation and back-to-top use optical rendering on the verified engine. Opaque and frosted tiers preserve contrast and functionality elsewhere.
+- Migrated reading, form, chart, timeline, terminal and contact surfaces to explicit opaque materials. Preserved original visual branding and all application and terminal behavior.
+- Made compact graph nodes taller, preserved connector geometry and exposed simulated states. Spaced optional media dialog controls.
+- Added a reproducible map generator, patterned-backdrop pixel tests, and live responsive material checks. Recorded route, component and fallback coverage in the Liquid Glass audit.
+- Deferred optical assets until scrolling or navigation interaction and stabilized mobile layout with early Inter loading and a no-late-swap font policy.
+
+## Palette refresh
+
+- Recolored both themes with warm neutrals, muted teal and amber. Updated glass tints, control and focus colors, project illustrations, portrait rim, favicon, social preview, and browser theme colors.

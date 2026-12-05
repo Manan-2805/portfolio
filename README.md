@@ -36,6 +36,7 @@ Set `PORTFOLIO_CAPTURE=1` for full-page and section screenshots. Reports and ima
 
 Update project text in HTML and the [project evidence](docs/PROJECT_EVIDENCE.md) when claims change. The terminal reads the same HTML. Graph data records an explicit repository, source SHA and evidence paths. Update the relevant flow models and textual outline together.
 
+- [Optical material audit and browser evidence](docs/liquid-glass-audit.md)
 - [Design system, licensing and motion](docs/DESIGN_SYSTEM.md)
 - [Architecture explorer](docs/ARCHITECTURE_EXPLORER.md)
 - [TodoSphere delivery visualization](docs/PIPELINE_VISUALIZATION.md)

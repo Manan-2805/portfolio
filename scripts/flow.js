@@ -15,15 +15,15 @@ function pathBetween(source, target, index) {
   const toX = target.x + target.width / 2;
   if (source.y === target.y && Math.abs(fromX - toX) < source.width * 1.6) {
     const sign = Math.sign(toX - fromX);
-    return 'M' + (fromX + sign * source.width / 2) + ' ' + (source.y + 29) + 'H' + (toX - sign * target.width / 2 - sign * 3);
+    return 'M' + (fromX + sign * source.width / 2) + ' ' + (source.y + source.height / 2) + 'H' + (toX - sign * target.width / 2 - sign * 3);
   }
 
   const forward = source.y <= target.y;
-  const start = source.y + (forward ? 60 : 0);
-  const end = target.y + (forward ? -3 : 63);
+  const start = source.y + (forward ? source.height - 1 : 0);
+  const end = target.y + (forward ? -3 : target.height + 2);
   const channel = start + (forward ? 1 : -1) * (5 + index % 4 * 3);
   if (source.y === target.y) {
-    return 'M' + fromX + ' ' + start + 'V' + channel + 'H' + toX + 'V' + (target.y + 63);
+    return 'M' + fromX + ' ' + start + 'V' + channel + 'H' + toX + 'V' + (target.y + target.height + 2);
   }
   if (fromX === toX && Math.abs(start - end) < 48) {
     return 'M' + fromX + ' ' + start + 'V' + end;
@@ -93,6 +93,10 @@ function createDiagram(canvas, data, id, onSelect) {
     if (width === lastWidth) return;
     lastWidth = width;
     const columns = width >= 505 ? 3 : 2;
+    const compact = width < 380;
+    const rowHeight = compact ? 81 : 61;
+    const rowPitch = rowHeight + 20;
+    svg.classList.toggle('diagram-compact', compact);
     const positions = new Map();
     let top = 1;
 
@@ -101,7 +105,7 @@ function createDiagram(canvas, data, id, onSelect) {
       const gap = 18;
       const nodeWidth = (width - 32 - gap * (columnsUsed - 1)) / columnsUsed;
       const rows = Math.ceil(region.ids.length / columnsUsed);
-      const height = 40 + rows * 81;
+      const height = 40 + rows * rowPitch;
       for (const background of [region.rect, region.grid]) {
         background.setAttribute('x', '0.5');
         background.setAttribute('y', String(top));
@@ -113,10 +117,11 @@ function createDiagram(canvas, data, id, onSelect) {
         const row = Math.floor(index / columnsUsed);
         const column = row % 2 ? columnsUsed - 1 - index % columnsUsed : index % columnsUsed;
         const x = 16 + column * (nodeWidth + gap);
-        const y = top + 36 + row * 81;
-        positions.set(key, { x, y, width: nodeWidth });
+        const y = top + 36 + row * rowPitch;
+        positions.set(key, { x, y, width: nodeWidth, height: rowHeight });
         const { item } = components.get(key);
         item.setAttribute('width', String(nodeWidth));
+        item.setAttribute('height', String(rowHeight));
         item.setAttribute('x', String(x));
         item.setAttribute('y', String(y));
       });
@@ -147,9 +152,16 @@ function createDiagram(canvas, data, id, onSelect) {
     stopPulse();
     components.forEach(({ button }, key) => {
       button.setAttribute('aria-pressed', String(key === current));
-      if (key === failed) button.dataset.state = 'failed';
-      else if (seen.has(key)) button.dataset.state = 'complete';
-      else delete button.dataset.state;
+      if (key === failed) {
+        button.dataset.state = 'failed';
+        button.setAttribute('aria-description', 'Simulated failure');
+      } else if (seen.has(key)) {
+        button.dataset.state = 'complete';
+        button.setAttribute('aria-description', 'Completed demonstration step');
+      } else {
+        delete button.dataset.state;
+        button.removeAttribute('aria-description');
+      }
     });
     let activeWire;
     wires.forEach(({ a, b, wire }) => {

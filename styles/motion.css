@@ -25,7 +25,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(108deg, transparent 27%, #ede0ff39 47%, transparent 66%);
+    background: linear-gradient(108deg, transparent 27%, #f4e9ca39 47%, transparent 66%);
     transform: translateX(-105%);
   }
   .project-card:hover .project-art::after, .project-card:focus-within .project-art::after {
@@ -35,7 +35,7 @@
 }
 
 @media (forced-colors: active) {
-  .glass, .button, .graph-chip { border: 1px solid CanvasText; }
+  .material-panel, .button, .graph-chip { border: 1px solid CanvasText; }
   .graph-chip[aria-pressed="true"] { border: 2px solid Highlight; }
   .diagram-wire { stroke: CanvasText; }
   .diagram-arrow { fill: CanvasText; }

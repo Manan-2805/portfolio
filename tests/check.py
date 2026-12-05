@@ -61,6 +61,11 @@ def check():
     assert [item for item in ids if item in order] == order
     assert {a["data-project"] for _, a in page.elements if "data-project" in a} == PROJECTS
 
+    optical_surfaces = {a["data-optical"] for _, a in page.elements if "data-optical" in a}
+    assert optical_surfaces == {"navigation", "back-to-top"}
+    maps = {path.stem for path in (ROOT / "assets" / "optics").glob("*.png")}
+    assert maps == {"top-left", "top", "top-right", "left", "right", "bottom-left", "bottom", "bottom-right"}
+
     resources = set()
     for tag, attrs in page.elements:
         assert not any(key.startswith("on") or key == "style" for key in attrs)

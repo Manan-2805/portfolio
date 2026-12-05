@@ -1,5 +1,7 @@
 # V3 verification report
 
+This is the historical V3 baseline. The subsequent optical material update has its own [UI audit and verification results](liquid-glass-audit.md).
+
 Executed December 5, 2026 on the local `portfolio/v3-premium` branch. The preview server served `/portfolio/`, the same base path used on GitHub Pages.
 
 ## Static and browser checks

@@ -50,3 +50,26 @@ if (document.querySelector('[data-project-media]')) {
     // Each screenshot remains a normal link to the image.
   });
 }
+
+// At rest the header sits above the content. Load the lens as content starts to pass under it,
+// or when the visitor approaches the controls directly.
+const lens = document.querySelector('[data-optical="navigation"]');
+const lensIntent = new window.AbortController();
+function enhanceOpticalSurfaces() {
+  lensIntent.abort();
+  import('./optics.js').then(({ initOptics }) => initOptics()).catch(() => {
+    // The glass stays frosted or solid if the enhancement is unavailable.
+  });
+}
+
+function checkLensPosition() {
+  if (window.scrollY > 24) enhanceOpticalSurfaces();
+}
+
+if (lens) {
+  const { signal } = lensIntent;
+  lens.addEventListener('pointerenter', enhanceOpticalSurfaces, { signal });
+  lens.addEventListener('focusin', enhanceOpticalSurfaces, { signal });
+  window.addEventListener('scroll', checkLensPosition, { passive: true, signal });
+  checkLensPosition();
+}

@@ -55,13 +55,6 @@ summary::marker { color: var(--accent); }
 
 .icon { width: 1.1rem; height: 1.1rem; flex: none; }
 
-.glass {
-  border: 1px solid var(--line);
-  border-top-color: var(--bright-line);
-  background: var(--surface);
-  box-shadow: 0 1rem 2.8rem var(--shadow), inset 0 1px 0 var(--bright-line);
-}
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -71,7 +64,7 @@ summary::marker { color: var(--accent); }
   padding: 0.42rem 0.78rem;
   background: var(--solid);
   color: var(--text);
-  border: 1px solid var(--line);
+  border: 1px solid var(--material-control-line);
   border-radius: 0.8rem;
   font-weight: 650;
   line-height: 1.25;
@@ -88,5 +81,5 @@ summary::marker { color: var(--accent); }
 }
 
 .button.primary:hover { text-decoration: underline; }
-.button.secondary { background: var(--surface); }
+.button.secondary { background: var(--material-raised); }
 .button.secondary:hover { background: var(--solid); }

@@ -10,7 +10,8 @@ export function initMedia() {
   const image = element('img', { alt: '' });
   const caption = element('figcaption', { 'aria-live': 'polite' });
   const figure = element('figure', {}, [image, caption]);
-  dialog.append(close, previous, next, figure);
+  const actions = element('div', { class: 'media-dialog-actions' }, [close, previous, next]);
+  dialog.append(actions, figure);
   document.body.append(dialog);
   let items = [];
   let index = 0;

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
   <defs>
-    <radialGradient id="field" cx=".43" cy=".46" r=".79"><stop stop-color="#33545f"/><stop offset="1" stop-color="#15132c"/></radialGradient>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#abc3ed" stroke-opacity=".13"/></pattern>
-    <linearGradient id="signal"><stop stop-color="#98f0e3"/><stop offset="1" stop-color="#a98bff"/></linearGradient>
+    <radialGradient id="field" cx=".43" cy=".46" r=".79"><stop stop-color="#3d6257"/><stop offset="1" stop-color="#1b2925"/></radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b2c7bf" stroke-opacity=".13"/></pattern>
+    <linearGradient id="signal"><stop stop-color="#b4d6c3"/><stop offset="1" stop-color="#d2ba8c"/></linearGradient>
   </defs>
   <path fill="url(#field)" d="M0 0h640v300H0z"/>
   <path fill="url(#grid)" d="M0 0h640v300H0z"/>
-  <g fill="none" stroke="#bba9f4" stroke-opacity=".38">
+  <g fill="none" stroke="#c7dbcb" stroke-opacity=".38">
     <circle cx="314" cy="152" r="123" stroke-dasharray="3 7"/>
     <circle cx="314" cy="152" r="101"/>
     <circle cx="314" cy="152" r="76"/>
@@ -14,9 +14,9 @@
   </g>
   <path d="M42 152h67l12-22 16 49 19-73 23 88 19-70 18 49 17-21h95l13-25 16 53 21-86 21 106 22-70 13 48 16-26h131"
     fill="none" stroke="url(#signal)" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#baf7eb" stroke="#baf7eb" stroke-width="1.5">
+  <g fill="#dcf0d9" stroke="#dcf0d9" stroke-width="1.5">
     <circle cx="42" cy="152" r="5"/><circle cx="575" cy="152" r="5"/><circle cx="314" cy="51" r="4"/>
     <circle cx="387" cy="216" r="4"/><circle cx="217" cy="79" r="4"/>
   </g>
-  <g fill="#ad95fc"><circle cx="216" cy="212" r="4"/><circle cx="416" cy="113" r="4"/><circle cx="314" cy="253" r="4"/></g>
+  <g fill="#b5a47f"><circle cx="216" cy="212" r="4"/><circle cx="416" cy="113" r="4"/><circle cx="314" cy="253" r="4"/></g>
 </svg>

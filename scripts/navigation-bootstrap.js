@@ -8,6 +8,7 @@
 
   function setMenu(value, restoreFocus = false) {
     open = value && mobile.matches;
+    header.toggleAttribute('data-menu-open', open);
     nav.hidden = mobile.matches && !open;
     menu.hidden = !mobile.matches;
     menu.setAttribute('aria-expanded', String(open));

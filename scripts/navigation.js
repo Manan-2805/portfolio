@@ -15,7 +15,8 @@ export function initNavigation() {
     if (current < 550 && document.activeElement === floatingTop) {
       document.querySelector('#main').focus({ preventScroll: true });
     }
-    floatingTop.hidden = current < 550;
+    const hideTop = current < 550;
+    if (floatingTop.hidden !== hideTop) floatingTop.hidden = hideTop;
     const next = positions.findLastIndex((position) => position <= current + innerHeight * 0.31);
     if (next === active) return;
     links[active]?.removeAttribute('aria-current');

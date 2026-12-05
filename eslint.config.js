@@ -2,7 +2,7 @@ const browserGlobals = Object.fromEntries(
   ['document', 'window', 'navigator', 'localStorage', 'matchMedia', 'location', 'innerHeight', 'performance',
     'HTMLDialogElement', 'IntersectionObserver', 'ResizeObserver', 'requestAnimationFrame', 'cancelAnimationFrame',
     'addEventListener', 'setInterval', 'clearInterval', 'getComputedStyle', 'scrollTo', 'scrollY', 'innerWidth',
-    'setTimeout', 'clearTimeout', 'URL', 'DOMException'].map((name) => [name, 'readonly']),
+    'setTimeout', 'clearTimeout', 'URL', 'DOMException', 'Image', 'CSS', 'MutationObserver'].map((name) => [name, 'readonly']),
 );
 
 export default [
