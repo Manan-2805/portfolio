@@ -1,47 +1,46 @@
 # Manan Prajapati · Portfolio
 
-A static developer portfolio for backend development, applied AI, full-stack engineering, and DevOps. The homepage lives in `index.html`, design tokens and layout in `styles.css`, and the optional theme preference in `theme.js`. Project details and navigation rely on HTML, with zero runtime packages or external resource requests.
+V3 is a static engineering portfolio with four featured projects, interactive architecture and delivery diagrams, and a browser-local terminal. Semantic HTML carries the portfolio content. CSS and vanilla JavaScript enhance it in modern browsers.
 
-## Preview locally
+## Local development
 
-From the repository root, run:
-
-```sh
-python3 -m http.server 4173 --bind 127.0.0.1
-```
-
-Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). Use a current browser for both color schemes. To maintain the content, update the homepage and its [project evidence](docs/PROJECT_EVIDENCE.md) together.
-
-## Checks
+Use Node.js 22.19 or newer and Python 3.12 or newer. There is no build step.
 
 ```sh
-python3 tests/check.py
-node --check theme.js
-node --check tests/browser.mjs
-git diff --check
+npm ci
+npm run dev
 ```
 
-The GitHub Actions workflow runs package-free structural and syntax checks. Browser verification uses an existing Playwright installation with Chromium and an existing axe-core installation. Provide module paths where the tools are already available. Omit the variables when both packages are resolvable by Node.
+Open [the local portfolio](http://127.0.0.1:4173/portfolio/). The preview serves the same subdirectory layout as GitHub Pages.
 
 ```sh
-PLAYWRIGHT_MODULE=/path/to/playwright \
-AXE_MODULE=/path/to/axe-core \
-PORTFOLIO_SCREENSHOTS=/tmp/portfolio-qa \
-node --test tests/browser.mjs
+npm run check
+npx --no-install playwright install --with-deps chromium firefox webkit
+npm test
+npm run test:a11y
+npm run test:lighthouse
 ```
 
-Leave the local server running. The optional screenshot directory receives full-page desktop and mobile captures in both themes. Set `PORTFOLIO_URL` if using another local port.
+Set `PORTFOLIO_CAPTURE=1` for full-page and section screenshots. Reports and images go in the ignored `.verification/` directory. See the [verification report](docs/VERIFICATION_REPORT.md) for the executed commands, browser notes and desktop/mobile results.
 
-For Lighthouse, point an existing Lighthouse CLI at the local server. Run once with the default mobile settings and once with `--preset=desktop`. See the [implementation report](docs/IMPLEMENTATION_REPORT.md) for the recorded tool versions, settings, and results.
+## Maintain the content
 
-## Static hosting
+| Location | Purpose |
+| --- | --- |
+| `index.html` | Homepage, featured project copy, skills, contact, static alternatives, and inactive media examples |
+| `styles/` | Type, color, layout, glass, component and motion rules |
+| `scripts/` | Theme preference, navigation, motion, journey, diagrams, terminal and optional media |
+| `scripts/data/` | Source-pinned graph models and DOM accessors for project and skills text |
+| `assets/` | Optimized portrait, social card, local fonts, technology SVGs and project illustrations |
+| `tests/` | Subpath preview server, structural checks, cross-browser tests and Lighthouse CI |
 
-Serve `index.html`, `styles.css`, `theme.js`, and `assets/` together at the same site root. The relative URLs work in a GitHub Pages project subdirectory. The existing canonical URL is [manan-2805.github.io/portfolio](https://manan-2805.github.io/portfolio/). If the host changes, update the canonical URL and absolute Open Graph URLs in `index.html`, along with the test expectation in `tests/check.py`. For GitHub Pages source settings, see [GitHub’s publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+Update project text in HTML and the [project evidence](docs/PROJECT_EVIDENCE.md) when claims change. The terminal reads the same HTML. Graph data records an explicit repository, source SHA and evidence paths. Update the relevant flow models and textual outline together.
 
-## Audit records
-
-- [Claim-by-claim and technical audit](docs/PORTFOLIO_AUDIT.md)
-- [Public project evidence](docs/PROJECT_EVIDENCE.md)
-- [Implementation and verification report](docs/IMPLEMENTATION_REPORT.md)
-- [Change log](docs/CHANGELOG_AI.md)
-- [Dependency changes](docs/DEPENDENCY_CHANGES.md)
+- [Design system, licensing and motion](docs/DESIGN_SYSTEM.md)
+- [Architecture explorer](docs/ARCHITECTURE_EXPLORER.md)
+- [TodoSphere delivery visualization](docs/PIPELINE_VISUALIZATION.md)
+- [Terminal commands](docs/TERMINAL_COMMANDS.md)
+- [Activate approved screenshots, demos or resume](docs/ADDING_PROJECT_MEDIA.md)
+- [GitHub Pages deployment](docs/DEPLOYMENT.md)
+- [Audit history](docs/PORTFOLIO_AUDIT.md) and [owner confirmations](docs/OWNER_CONFIRMATION.md)
+- [Implementation report](docs/IMPLEMENTATION_REPORT.md), [change log](docs/CHANGELOG_AI.md) and [dependencies](docs/DEPENDENCY_CHANGES.md)

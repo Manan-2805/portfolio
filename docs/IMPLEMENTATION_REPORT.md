@@ -1,5 +1,29 @@
 # Portfolio implementation report
 
+## V3 · Premium portfolio
+
+Completed December 5, 2026 on local branch `portfolio/v3-premium`, from `portfolio/audit-redesign` at `33a3d13`.
+
+**Restored from the original.** Floating liquid-glass navigation, violet and cyan aurora, animated name, featured portrait and gradient ring, technology strip, card motion, “A thread through time,” original contact heading and footer phrase, and floating back-to-top.
+
+**Retained from the audit.** Semantic content, source-backed claims, responsive portrait files, keyboard focus and native details, local-only runtime, restricted CSP, system fallback, reduced-motion handling, and static Pages compatibility.
+
+**Added.** Four source-pinned, selectable SVG architectures with eight local request flows. TodoSphere delivery includes a successful candidate, a quality failure and a routing rollback simulation. The terminal has 20 top-level commands, shared data and theme, keyboard completion, safe text and session history. The four real-media sections and resume example are inactive. There are category-specific project SVGs and 17 local technology marks.
+
+**Source refresh.** Used GroceryGenie recovery source merged into `main` at `3c9fc1d`, SheetMind workspace `main` at `c62add5`, SpendWise `main` at `5ebd624` and public stabilization at `6626634`, and TodoSphere `development` at `2b8885a` and `main` at `aa6a0b1`. Outbox changes are labeled as stabilization-branch work. TodoSphere’s disposable hosted lab is distinguished from a public deployment and from the fixture-tested rollback. [Full revisions and evidence](PROJECT_EVIDENCE.md)
+
+**Design review.** Compared the original portfolio’s scroll and motion code and the audit branch’s simpler layout with the current rendered captures. The new hero restores the portrait composition and chromatic detail while keeping the text readable. Asymmetric illustrations support the project scan. Both themes retain readable navigation and diagram labels. Mobile composition moves the portrait beside the name and stacks controls and details. Review led to wider display tracking, better arrow routing and less first-paint movement.
+
+**Verification.** Static and lint checks passed. Playwright reported 35 passing checks across Chromium, Firefox and WebKit. axe reported zero violations in Chromium and WebKit. Lighthouse mobile performance was 99–100 and desktop 100. Initial local transfer was 220,883 bytes. The verification report has detailed scores, screenshots, the Firefox axe limitation and the GitHub Pages robots limitation. [Full verification](VERIFICATION_REPORT.md)
+
+Changed files cover the static homepage and assets, stylesheet/JS modules, test harness and lockfile, quality/manual-deployment workflows, and updated reference documentation. Neighboring worktrees were inspected read-only. Both existing portfolio branches were preserved. V3 stays local and the production deployment was untouched.
+
+- [Required owner confirmations](OWNER_CONFIRMATION.md)
+- [Activate real project media or an approved resume](ADDING_PROJECT_MEDIA.md)
+- [Approve and deploy through GitHub Pages](DEPLOYMENT.md)
+
+## Historical audit branch report
+
 Completed November 28, 2026 on `portfolio/audit-redesign`. The work stays in the portfolio repository. The four sibling projects were inspected read-only, and the branch is prepared for local review.
 
 ## Content and project corrections

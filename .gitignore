@@ -1,0 +1,6 @@
+node_modules/
+test-results/
+playwright-report/
+.verification/
+.lighthouseci/
+core.[0-9]*

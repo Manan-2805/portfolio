@@ -1,5 +1,20 @@
 # Dependency changes
 
+## 2026-12-05 · V3 verification and assets
+
+The owner approved the development-only packages below before installation. The lockfile records their transitive dependencies. GitHub Pages serves the static files directly and has no npm dependency or build requirement.
+
+| Development package | Version | Purpose |
+| --- | --- | --- |
+| ESLint | 10.15.0 | JavaScript verification and disallowed execution patterns |
+| Stylelint | 18.2.0 | CSS syntax and property checks |
+| HTML Validate | 11.25.0 | HTML and semantic attribute checks |
+| Playwright Test | 1.65.1 | Chromium, Firefox and WebKit browser checks |
+| axe-core | 4.14.1 | Accessibility checks in the browser |
+| Lighthouse CI | 0.16.1 | Repeated local performance audits and artifacts, with Lighthouse 13.6.0 |
+
+The local fonts and technology SVGs are public licensed assets, not npm dependencies. See [asset provenance](DESIGN_SYSTEM.md#asset-provenance).
+
 ## 2026-11-26
 
 | Scope | Package and version | Reason |

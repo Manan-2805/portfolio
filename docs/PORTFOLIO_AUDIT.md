@@ -1,5 +1,15 @@
 # Portfolio audit
 
+## V3 follow-up · December 5, 2026
+
+- **Creative direction.** V3 restores the original floating navigation, aurora, animated portrait ring and entrance, skill strip, project motion, and scroll-lit journey. Improvements from the audit branch carry through semantic content, optimized WebP media, theme fallback, reduced-motion behavior, and restrictive CSP.
+- **Content changes.** Use Backend Developer with DevOps and Applied AI. Preserve reported employer, dates and academic units. The original LinkedIn is restored as owner-provided and is excluded from Person metadata pending visibility confirmation. See [owner confirmation](OWNER_CONFIRMATION.md).
+- **New public evidence.** SheetMind’s desktop workspace was merged, SpendWise has a separately scoped stabilization branch, and TodoSphere adopted signed candidate and lab records. The [current evidence](PROJECT_EVIDENCE.md) supersedes the corresponding November branch findings.
+- **Demonstrations.** Architecture, CI/CD and terminal are explicitly browser-local interactions. The authentic SpendWise capture remains in assets and all four preview blocks are inactive. Future media and resume require approved assets.
+- **Technical follow-up.** Browser verification discovered a WebKit resize-observer cycle, mobile initial layout movement, and semantic landmark issues. The updated implementation schedules graph writes outside observation and sets the mobile menu state before painting the hero. See [verification](VERIFICATION_REPORT.md).
+
+## Historical audit branch record
+
 Reviewed November 26, 2026. The original portfolio is `b659a124f3fc29f37abf329921687781539d77fe`, `index.html`. Line references below point to that revision. The [project evidence record](PROJECT_EVIDENCE.md) gives full SHAs, source paths, test reports and public ref checks for technical claims. Prior project test runs are attributed to their original reports or CI. This review did not run the sibling applications again or edit their checkouts.
 
 ## Claim review
