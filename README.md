@@ -39,4 +39,3 @@ Update project text in HTML. The terminal reads the same markup. Each graph mode
 - [Design system, licensing and motion](docs/DESIGN_SYSTEM.md)
 - [Activate approved screenshots, demos or resume](docs/ADDING_PROJECT_MEDIA.md)
 - [GitHub Pages deployment](docs/DEPLOYMENT.md)
-- [Change log](docs/CHANGELOG_AI.md) and [dependencies](docs/DEPENDENCY_CHANGES.md)
