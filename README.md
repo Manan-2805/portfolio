@@ -21,7 +21,7 @@ npm run test:a11y
 npm run test:lighthouse
 ```
 
-Set `PORTFOLIO_CAPTURE=1` for full-page and section screenshots. Reports and images go in the ignored `.verification/` directory. See the [verification report](docs/VERIFICATION_REPORT.md) for the executed commands, browser notes and desktop/mobile results.
+Set `PORTFOLIO_CAPTURE=1` for full-page and section screenshots. Local reports and images go in the ignored `.verification/` directory.
 
 ## Maintain the content
 
@@ -34,14 +34,9 @@ Set `PORTFOLIO_CAPTURE=1` for full-page and section screenshots. Reports and ima
 | `assets/` | Optimized portrait, social card, local fonts, technology SVGs and project illustrations |
 | `tests/` | Subpath preview server, structural checks, cross-browser tests and Lighthouse CI |
 
-Update project text in HTML and the [project evidence](docs/PROJECT_EVIDENCE.md) when claims change. The terminal reads the same HTML. Graph data records an explicit repository, source SHA and evidence paths. Update the relevant flow models and textual outline together.
+Update project text in HTML. The terminal reads the same markup. Each graph model records a repository, commit SHA and source paths. Update the relevant model and its HTML outline together.
 
-- [Optical material audit and browser evidence](docs/liquid-glass-audit.md)
 - [Design system, licensing and motion](docs/DESIGN_SYSTEM.md)
-- [Architecture explorer](docs/ARCHITECTURE_EXPLORER.md)
-- [TodoSphere delivery visualization](docs/PIPELINE_VISUALIZATION.md)
-- [Terminal commands](docs/TERMINAL_COMMANDS.md)
 - [Activate approved screenshots, demos or resume](docs/ADDING_PROJECT_MEDIA.md)
 - [GitHub Pages deployment](docs/DEPLOYMENT.md)
-- [Audit history](docs/PORTFOLIO_AUDIT.md) and [owner confirmations](docs/OWNER_CONFIRMATION.md)
-- [Implementation report](docs/IMPLEMENTATION_REPORT.md), [change log](docs/CHANGELOG_AI.md) and [dependencies](docs/DEPENDENCY_CHANGES.md)
+- [Change log](docs/CHANGELOG_AI.md) and [dependencies](docs/DEPENDENCY_CHANGES.md)

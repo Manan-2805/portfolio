@@ -74,6 +74,8 @@ test('native displacement moves backdrop lines without moving the foreground', a
     }, state);
 
     await setTints('bare');
+    const label = lens.locator('span');
+    const labelPosition = await label.boundingBox();
     const control = await screenshot('control');
     await setTints('frosted');
     const frosted = await screenshot('frosted');
@@ -91,7 +93,13 @@ test('native displacement moves backdrop lines without moving the foreground', a
     expect(leftBefore - leftAfter).toBeGreaterThanOrEqual(2);
     expect(stripePosition(frosted, 598, 619, 140)).toBeNull();
     expect(stripePosition(refractive, 496, 510, 140)).toEqual(stripePosition(control, 496, 510, 140));
-    expect(foregroundPixels(refractive, 280, 136, 95, 18)).toEqual(foregroundPixels(control, 280, 136, 95, 18));
+    expect(await label.boundingBox()).toEqual(labelPosition);
+    // The compositor can switch text antialiasing when a backdrop layer is active.
+    // Check a sharp foreground pattern whose pixels do not depend on font rasterization.
+    const { x, y, width, height } = await lens.locator('#foreground-marker').boundingBox();
+    const foreground = foregroundPixels(control, x, y, width, height);
+    expect(new Set(foreground.filter((_, index) => index % 4 === 0)).size).toBe(2);
+    expect(foregroundPixels(refractive, x, y, width, height)).toEqual(foreground);
 
     await page.evaluate(() => {
       document.querySelector('#scene').style.backgroundPosition = '9px 12px';
@@ -107,7 +115,7 @@ test('native displacement moves backdrop lines without moving the foreground', a
     expect(stripePosition(moved, 80, 117, 153)).toEqual(movedBefore);
     await writeFile(directory + '/measurements.json', JSON.stringify({
       rightBefore, rightAfter, leftBefore, leftAfter, originalCenter, movedCenter: movedBefore,
-      unchangedForegroundPixels: 95 * 18, resizedFilterWidth: 509,
+      unchangedForegroundPixels: width * height, resizedFilterWidth: 509,
     }, null, 2) + '\n');
   }
   if (browserName !== 'webkit') {

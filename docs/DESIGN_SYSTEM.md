@@ -24,4 +24,4 @@ The responsive menu uses one navigation landmark and restores focus after Escape
 
 ## Optical refinement
 
-Apply the `material-optical` primitive only to the compact navigation and the floating back-to-top control. The effect samples the live backdrop through a clipped SVG displacement layer, then applies adaptive tint and a rim. The content stays sharp. When the product cannot safely use the renderer it uses frosted or opaque materials. Other surfaces use `material-panel`, solid control fills, or the inherited page background. See the [component ledger and browser evidence](liquid-glass-audit.md).
+Apply the `material-optical` primitive only to the compact navigation and the floating back-to-top control. The effect samples the live backdrop through a clipped SVG displacement layer, then applies adaptive tint and a rim. The content stays sharp. When the product cannot safely use the renderer it uses frosted or opaque materials. Other surfaces use `material-panel`, solid control fills, or the inherited page background.
