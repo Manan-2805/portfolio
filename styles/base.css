@@ -1,0 +1,85 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: var(--nav-offset); }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1rem / 1.65 var(--font-body);
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+p, h1, h2, h3, figure, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; }
+h1, h2 { letter-spacing: -0.058em; }
+h3 { letter-spacing: -0.043em; }
+h2 { font-size: clamp(2.1rem, 5.25vw, 4.3rem); text-wrap: balance; }
+h3 { font-size: clamp(1.35rem, 3vw, 2rem); }
+a { color: var(--accent); text-underline-offset: 0.23em; }
+a:hover { text-decoration-thickness: 0.13em; }
+img { display: block; max-inline-size: 100%; height: auto; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+#main:focus { outline-offset: -3px; }
+summary { cursor: pointer; }
+summary::marker { color: var(--accent); }
+::selection { color: var(--on-primary); background: var(--primary); }
+
+.wrap { width: min(var(--page), 100% - var(--gutter) * 2); margin-inline: auto; }
+.section { margin-block-start: var(--section-gap); }
+.muted { color: var(--muted); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 15;
+  inset: 0.7rem auto auto 0.7rem;
+  padding: 0.65rem 1rem;
+  background: var(--solid);
+  border-radius: var(--radius-sm);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: none; }
+
+.icon { width: 1.1rem; height: 1.1rem; flex: none; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 2.75rem;
+  padding: 0.42rem 0.78rem;
+  background: var(--solid);
+  color: var(--text);
+  border: 1px solid var(--material-control-line);
+  border-radius: 0.8rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.button:hover, .button[aria-pressed="true"] { background: var(--tint); color: var(--accent); }
+.button:disabled { opacity: 0.65; cursor: default; }
+
+.button.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.button.primary:hover { text-decoration: underline; }
+.button.secondary { background: var(--material-raised); }
+.button.secondary:hover { background: var(--solid); }

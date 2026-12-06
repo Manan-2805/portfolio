@@ -1,2090 +1,420 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manan Prajapati — Backend Developer &amp; AI Engineer</title>
-    <meta name="description"
-        content="Portfolio of Manan Prajapati, a Backend Developer and AI Engineer specializing in FastAPI, Python, RAG pipelines, and cross-platform desktop applications.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <style>
-        /* ─── RESET & TOKENS ──────────────────────────────────────────────── */
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0
-        }
-
-        :root {
-            /* Dark palette */
-            --bg: #050508;
-            --surface: rgba(255, 255, 255, 0.03);
-            --surface-hover: rgba(255, 255, 255, 0.06);
-            --text: #f0eff4;
-            --text-muted: #8b8a9b;
-            --text-dim: #4a4960;
-            --accent: #7c6af0;
-            --accent2: #a855f7;
-            --accent3: #06b6d4;
-            --line-color: rgba(124, 106, 240, 0.4);
-            --glass-bg: rgba(10, 9, 20, 0.55);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
-            --radius: 16px;
-            --font-display: 'Space Grotesk', sans-serif;
-            --font-body: 'Inter', sans-serif;
-            --nav-h: 72px;
-            --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        [data-theme="light"] {
-            --bg: #f8f7ff;
-            --surface: rgba(0, 0, 0, 0.03);
-            --surface-hover: rgba(0, 0, 0, 0.06);
-            --text: #0d0c1a;
-            --text-muted: #5c5b70;
-            --text-dim: #b0afc0;
-            --accent: #6c5ce0;
-            --accent2: #9333ea;
-            --accent3: #0891b2;
-            --line-color: rgba(108, 92, 224, 0.5);
-            --glass-bg: rgba(255, 255, 255, 0.65);
-            --glass-border: rgba(0, 0, 0, 0.08);
-            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.06);
-        }
-
-        html {
-            scroll-behavior: smooth
-        }
-
-        body {
-            font-family: var(--font-body);
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-            transition: background var(--transition), color var(--transition);
-        }
-
-        /* ─── SCROLLBAR ───────────────────────────────────────────────────── */
-        ::-webkit-scrollbar {
-            width: 4px
-        }
-
-        ::-webkit-scrollbar-track {
-            background: transparent
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--accent);
-            border-radius: 2px
-        }
-
-        /* ─── AURORA BACKGROUND ───────────────────────────────────────────── */
-        #aurora {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(120px);
-            animation: drift var(--d, 20s) ease-in-out infinite alternate;
-            will-change: transform;
-            opacity: var(--op, 0.25);
-        }
-
-        .orb:nth-child(1) {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, #6c3de0, transparent 70%);
-            top: -10%;
-            left: -10%;
-            --d: 18s
-        }
-
-        .orb:nth-child(2) {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, #0e7490, transparent 70%);
-            top: 30%;
-            right: -5%;
-            --d: 24s;
-            --op: .2
-        }
-
-        .orb:nth-child(3) {
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, #a21caf, transparent 70%);
-            bottom: -20%;
-            left: 20%;
-            --d: 30s;
-            --op: .18
-        }
-
-        .orb:nth-child(4) {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, #1e40af, transparent 70%);
-            top: 60%;
-            left: 50%;
-            --d: 22s;
-            --op: .15
-        }
-
-        @keyframes drift {
-            0% {
-                transform: translate(0, 0) scale(1)
-            }
-
-            33% {
-                transform: translate(40px, -60px) scale(1.08)
-            }
-
-            66% {
-                transform: translate(-30px, 40px) scale(0.94)
-            }
-
-            100% {
-                transform: translate(20px, 30px) scale(1.05)
-            }
-        }
-
-        [data-theme="light"] .orb:nth-child(1) {
-            background: radial-gradient(circle, #c4b5fd, transparent 70%);
-            opacity: .35
-        }
-
-        [data-theme="light"] .orb:nth-child(2) {
-            background: radial-gradient(circle, #a5f3fc, transparent 70%);
-            opacity: .3
-        }
-
-        [data-theme="light"] .orb:nth-child(3) {
-            background: radial-gradient(circle, #e879f9, transparent 70%);
-            opacity: .2
-        }
-
-        [data-theme="light"] .orb:nth-child(4) {
-            background: radial-gradient(circle, #93c5fd, transparent 70%);
-            opacity: .25
-        }
-
-        /* ─── PRELOADER ───────────────────────────────────────────────────── */
-        #preloader {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: var(--bg);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-
-        #preloader.hidden {
-            opacity: 0;
-            visibility: hidden
-        }
-
-        .pre-logo {
-            font-family: var(--font-display);
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.04em;
-            background: linear-gradient(135deg, var(--accent), var(--accent3));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .pre-bar {
-            width: 180px;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 1px;
-            overflow: hidden
-        }
-
-        .pre-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent), var(--accent3));
-            border-radius: 1px;
-            animation: preload 1.8s ease-out forwards
-        }
-
-        @keyframes preload {
-            0% {
-                width: 0
-            }
-
-            60% {
-                width: 75%
-            }
-
-            80% {
-                width: 88%
-            }
-
-            100% {
-                width: 100%
-            }
-        }
-
-
-
-        /* ─── GLASS MIXIN ─────────────────────────────────────────────────── */
-        .glass {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .glass::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.04) 50%, transparent 60%);
-            animation: sheen 5s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        @keyframes sheen {
-
-            0%,
-            100% {
-                left: -100%
-            }
-
-            50% {
-                left: 200%
-            }
-        }
-
-        /* ─── NAVBAR ──────────────────────────────────────────────────────── */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            height: var(--nav-h);
-            padding: 0 clamp(20px, 4vw, 60px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: background var(--transition), border-color var(--transition);
-        }
-
-        nav.scrolled {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid var(--glass-border);
-        }
-
-        .nav-logo {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--accent), var(--accent3));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-decoration: none;
-            letter-spacing: -0.02em;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: clamp(16px, 3vw, 36px)
-        }
-
-        .nav-links a {
-            font-size: 0.88rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            text-decoration: none;
-            letter-spacing: 0.02em;
-            transition: color 0.25s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: var(--accent);
-            transform: scaleX(0);
-            transition: transform 0.25s;
-            transform-origin: left;
-        }
-
-        .nav-links a:hover {
-            color: var(--text)
-        }
-
-        .nav-links a:hover::after {
-            transform: scaleX(1)
-        }
-
-        .theme-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 1px solid var(--glass-border);
-            background: var(--surface);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-size: 1rem;
-            transition: all 0.25s;
-            backdrop-filter: blur(10px);
-        }
-
-        .theme-btn:hover {
-            background: var(--surface-hover);
-            color: var(--text);
-            transform: rotate(15deg)
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px
-        }
-
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 1.5px;
-            background: var(--text-muted);
-            transition: all 0.3s;
-            border-radius: 1px
-        }
-
-        .hamburger.open span:nth-child(1) {
-            transform: translateY(6.5px) rotate(45deg)
-        }
-
-        .hamburger.open span:nth-child(2) {
-            opacity: 0
-        }
-
-        .hamburger.open span:nth-child(3) {
-            transform: translateY(-6.5px) rotate(-45deg)
-        }
-
-        /* ─── MOBILE NAV ──────────────────────────────────────────────────── */
-        .mobile-nav {
-            display: none;
-            position: fixed;
-            top: var(--nav-h);
-            left: 0;
-            right: 0;
-            z-index: 99;
-            flex-direction: column;
-            gap: 0;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--glass-border);
-            transform: translateY(-20px);
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.3s ease;
-        }
-
-        .mobile-nav.open {
-            transform: translateY(0);
-            opacity: 1;
-            pointer-events: auto;
-            display: flex
-        }
-
-        .mobile-nav a {
-            padding: 16px clamp(20px, 4vw, 60px);
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            text-decoration: none;
-            border-bottom: 1px solid var(--glass-border);
-            transition: color 0.2s, background 0.2s;
-        }
-
-        .mobile-nav a:hover {
-            color: var(--text);
-            background: var(--surface-hover)
-        }
-
-        /* ─── HERO ────────────────────────────────────────────────────────── */
-        #hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: calc(var(--nav-h) + 60px) clamp(20px, 5vw, 80px) 80px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-inner {
-            max-width: 1200px;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .hero-text {}
-
-        .hero-greeting {
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 20px;
-            opacity: 0;
-        }
-
-        .hero-name {
-            font-family: var(--font-display);
-            font-size: clamp(3rem, 7vw, 6rem);
-            font-weight: 700;
-            line-height: 1.0;
-            letter-spacing: -0.04em;
-            color: var(--text);
-            margin-bottom: 16px;
-        }
-
-        .hero-name .word {
-            display: inline-block;
-            overflow: hidden;
-            vertical-align: bottom
-        }
-
-        .hero-name .char {
-            display: inline-block
-        }
-
-        .hero-role {
-            font-family: var(--font-display);
-            font-size: clamp(1rem, 2.5vw, 1.5rem);
-            font-weight: 400;
-            color: var(--accent);
-            letter-spacing: -0.01em;
-            margin-bottom: 24px;
-        }
-
-        .hero-bio {
-            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-            line-height: 1.75;
-            color: var(--text-muted);
-            max-width: 500px;
-            margin-bottom: 48px;
-        }
-
-        .hero-ctas {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap
-        }
-
-        .btn-primary {
-            padding: 14px 32px;
-            border-radius: 100px;
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            color: #fff;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.25s, box-shadow 0.25s;
-            box-shadow: 0 4px 24px rgba(124, 106, 240, 0.35);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 32px rgba(124, 106, 240, 0.5)
-        }
-
-        .btn-secondary {
-            padding: 14px 32px;
-            border-radius: 100px;
-            background: transparent;
-            border: 1px solid var(--glass-border);
-            color: var(--text);
-            font-weight: 500;
-            font-size: 0.9rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: all 0.25s;
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-secondary:hover {
-            background: var(--surface-hover);
-            border-color: var(--accent);
-            color: var(--accent)
-        }
-
-        /* ─── HERO PHOTO ──────────────────────────────────────────────────── */
-        .hero-photo-wrap {
-            width: clamp(200px, 22vw, 300px);
-            height: clamp(200px, 22vw, 300px);
-            border-radius: 50%;
-            position: relative;
-            flex-shrink: 0;
-            animation: float 6s ease-in-out infinite;
-            will-change: transform;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0)
-            }
-
-            50% {
-                transform: translateY(-16px)
-            }
-        }
-
-        .hero-photo-wrap::before {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, var(--accent), var(--accent3), var(--accent2), var(--accent));
-            animation: spin 4s linear infinite;
-            z-index: 0;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg)
-            }
-        }
-
-        .hero-photo-wrap::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: var(--bg);
-            z-index: 1;
-            transform: scale(0.96);
-        }
-
-        .hero-photo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            position: relative;
-            z-index: 2;
-            display: block;
-        }
-
-        /* ─── SECTION COMMON ──────────────────────────────────────────────── */
-        section {
-            position: relative;
-            z-index: 1;
-            padding: 100px clamp(20px, 5vw, 80px)
-        }
-
-        .section-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 12px;
-        }
-
-        .section-title {
-            font-family: var(--font-display);
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            color: var(--text);
-            margin-bottom: 60px;
-            line-height: 1.1;
-        }
-
-        .section-inner {
-            max-width: 1200px;
-            margin: 0 auto
-        }
-
-        /* ─── SKILLS CAROUSEL ─────────────────────────────────────────────── */
-        #skills {
-            padding: 0;
-            overflow: hidden;
-            position: relative;
-            z-index: 1
-        }
-
-        .carousel-fade {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 120px;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .carousel-fade.left {
-            left: 0;
-            background: linear-gradient(to right, var(--bg), transparent)
-        }
-
-        .carousel-fade.right {
-            right: 0;
-            background: linear-gradient(to left, var(--bg), transparent)
-        }
-
-        .carousel-track {
-            display: flex;
-            gap: 0;
-            animation: marquee 30s linear infinite;
-            width: max-content;
-            padding: 40px 0;
-        }
-
-        @keyframes marquee {
-            to {
-                transform: translateX(-50%)
-            }
-        }
-
-        .skill-pill {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 22px;
-            margin: 0 10px;
-            border-radius: 100px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            white-space: nowrap;
-            transition: all 0.25s;
-            flex-shrink: 0;
-        }
-
-        .skill-pill:hover {
-            color: var(--text);
-            border-color: var(--accent);
-            background: var(--surface-hover)
-        }
-
-        .skill-icon {
-            font-size: 1.1rem
-        }
-
-        /* ─── TIMELINE ────────────────────────────────────────────────────── */
-        #timeline {
-            padding: 100px clamp(20px, 5vw, 80px)
-        }
-
-        #timeline .section-inner {
-            position: relative
-        }
-
-        /* SVG Timeline Container */
-        .timeline-wrap {
-            position: relative;
-            width: 100%;
-            min-height: 900px
-        }
-
-        #timeline-svg-container {
-            position: absolute;
-            left: 120px;
-            top: 0;
-            bottom: 0;
-            width: 60px;
-            pointer-events: none;
-        }
-
-        #timeline-svg {
-            position: sticky;
-            top: calc(var(--nav-h) + 20px);
-            width: 60px;
-            height: calc(100vh - var(--nav-h) - 40px)
-        }
-
-        .tl-node {
-            transition: r 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                fill 0.35s ease,
-                stroke 0.35s ease,
-                stroke-width 0.35s ease,
-                filter 0.35s ease;
-        }
-
-        /* Timeline items */
-        .tl-items {
-            padding-left: 200px;
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-
-        .tl-item {
-            position: relative;
-            min-height: 200px;
-            padding: 40px 0;
-            display: flex;
-            align-items: flex-start;
-        }
-
-        .tl-item.visible .tl-card {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .tl-item.visible .tl-year-label {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .tl-card {
-            width: 100%;
-            max-width: 640px;
-            padding: 32px;
-            border-radius: var(--radius);
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.5s ease;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        .tl-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.04) 50%, transparent 60%);
-            animation: sheen 6s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        .tl-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--glass-shadow), 0 16px 48px rgba(124, 106, 240, 0.15)
-        }
-
-        .tl-type {
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-
-        .tl-title {
-            font-family: var(--font-display);
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: 4px;
-        }
-
-        .tl-org {
-            color: var(--accent3);
-            font-weight: 500;
-            font-size: 0.95rem;
-            margin-bottom: 12px
-        }
-
-        .tl-desc {
-            font-size: 0.9rem;
-            line-height: 1.65;
-            color: var(--text-muted);
-            margin-bottom: 16px
-        }
-
-        .tl-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px
-        }
-
-        .tl-tag {
-            padding: 4px 12px;
-            border-radius: 100px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            background: rgba(124, 106, 240, 0.1);
-            border: 1px solid rgba(124, 106, 240, 0.2);
-            color: var(--accent);
-        }
-
-        /* Year label beside SVG */
-        .tl-year-label {
-            position: absolute;
-            left: 0;
-            width: 100px;
-            font-family: var(--font-display);
-            font-size: clamp(1rem, 2.5vw, 1.6rem);
-            font-weight: 700;
-            color: var(--text-dim);
-            letter-spacing: -0.03em;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 15px;
-            transition: color 0.4s ease, opacity 0.5s ease, transform 0.5s ease;
-            padding-top: 40px;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        .tl-year-label.active {
-            color: var(--accent);
-            text-shadow: 0 0 20px rgba(124, 106, 240, 0.4);
-        }
-
-        /* ─── PROJECTS ────────────────────────────────────────────────────── */
-        #projects {}
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-            gap: 24px;
-        }
-
-        .project-card {
-            border-radius: var(--radius);
-            overflow: hidden;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: box-shadow 0.35s ease;
-            transform-style: preserve-3d;
-            perspective: 1000px;
-            will-change: transform;
-        }
-
-        .project-card-inner {
-            padding: 32px;
-            position: relative;
-            overflow: hidden
-        }
-
-        .project-card-inner::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.04) 50%, transparent 60%);
-            animation: sheen 7s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        .proj-num {
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            margin-bottom: 16px;
-        }
-
-        .proj-title {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 10px;
-            letter-spacing: -0.02em;
-        }
-
-        .proj-desc {
-            font-size: 0.88rem;
-            line-height: 1.65;
-            color: var(--text-muted);
-            margin-bottom: 20px
-        }
-
-        .proj-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 24px
-        }
-
-        .proj-tag {
-            padding: 4px 10px;
-            border-radius: 100px;
-            font-size: 0.72rem;
-            font-weight: 500;
-            background: rgba(6, 182, 212, 0.08);
-            border: 1px solid rgba(6, 182, 212, 0.2);
-            color: var(--accent3);
-        }
-
-        .proj-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--accent);
-            text-decoration: none;
-            padding: 10px 20px;
-            border-radius: 100px;
-            border: 1px solid rgba(124, 106, 240, 0.3);
-            transition: all 0.25s;
-        }
-
-        .proj-link:hover {
-            background: rgba(124, 106, 240, 0.1);
-            border-color: var(--accent);
-            transform: translateX(4px)
-        }
-
-        .proj-link svg {
-            transition: transform 0.2s
-        }
-
-        .proj-link:hover svg {
-            transform: translateX(3px) translateY(-3px)
-        }
-
-        /* ─── CONTACT ─────────────────────────────────────────────────────── */
-        #contact {
-            text-align: center
-        }
-
-        .contact-glass {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: clamp(40px, 6vw, 80px);
-            border-radius: 24px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(30px) saturate(200%);
-            -webkit-backdrop-filter: blur(30px) saturate(200%);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-glass::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 24px;
-            background: radial-gradient(ellipse at 50% 0%, rgba(124, 106, 240, 0.08), transparent 60%);
-            pointer-events: none;
-        }
-
-        .contact-sub {
-            font-size: 1rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 48px;
-            max-width: 480px;
-            margin-left: auto;
-            margin-right: auto
-        }
-
-        .contact-email {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px 36px;
-            border-radius: 100px;
-            margin-bottom: 40px;
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            color: #fff;
-            font-weight: 600;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: transform 0.25s, box-shadow 0.25s;
-            box-shadow: 0 4px 24px rgba(124, 106, 240, 0.35);
-        }
-
-        .contact-email:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 40px rgba(124, 106, 240, 0.5)
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap
-        }
-
-        .social-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: var(--surface);
-            border: 1px solid var(--glass-border);
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 1.2rem;
-            transition: all 0.25s;
-            backdrop-filter: blur(10px);
-        }
-
-        .social-link:hover {
-            background: var(--surface-hover);
-            color: var(--accent);
-            border-color: var(--accent);
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(124, 106, 240, 0.2);
-        }
-
-        /* ─── FOOTER ──────────────────────────────────────────────────────── */
-        footer {
-            padding: 32px clamp(20px, 5vw, 80px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-top: 1px solid var(--glass-border);
-            position: relative;
-            z-index: 1;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        footer p {
-            font-size: 0.8rem;
-            color: var(--text-dim)
-        }
-
-        .back-top {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            text-decoration: none;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 100px;
-            border: 1px solid var(--glass-border);
-            transition: all 0.25s;
-        }
-
-        .back-top:hover {
-            color: var(--accent);
-            border-color: var(--accent)
-        }
-
-        .back-top-wrap {
-            position: fixed;
-            bottom: 32px;
-            right: 32px;
-            z-index: 50;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.35s ease;
-            pointer-events: none;
-        }
-
-        .back-top-wrap.visible {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto
-        }
-
-        /* ─── UTILITY ─────────────────────────────────────────────────────── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px)
-        }
-
-        .fade-only {
-            opacity: 0
-        }
-
-        @media(max-width:768px) {
-            .hero-inner {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 40px
-            }
-
-            .hero-inner>:last-child {
-                order: -1;
-                margin: 0 auto
-            }
-
-            .hero-ctas {
-                justify-content: center
-            }
-
-            .hamburger {
-                display: flex
-            }
-
-            .nav-links:not(.mobile-nav) {
-                display: none
-            }
-
-            .tl-items {
-                padding-left: 80px
-            }
-
-            #timeline-svg-container {
-                left: 20px
-            }
-
-            .tl-year-label {
-                width: 40px;
-                font-size: 0.85rem;
-                padding-right: 5px
-            }
-        }
-
-        /* ─── REDUCED MOTION ──────────────────────────────────────────────── */
-        @media(prefers-reduced-motion:reduce) {
-            .orb {
-                animation: none !important
-            }
-
-            .carousel-track {
-                animation: none !important
-            }
-
-            .hero-photo-wrap {
-                animation: none !important
-            }
-
-            .hero-photo-wrap::before {
-                animation: none !important
-            }
-
-            .glass::before,
-            .tl-card::before,
-            .project-card-inner::before {
-                animation: none !important
-            }
-
-            * {
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#161d1c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eeefea" media="(prefers-color-scheme: light)">
+  <title>Manan Prajapati | Backend Developer, DevOps &amp; Applied AI</title>
+  <meta name="description" content="Manan Prajapati’s engineering portfolio. Explore backend systems, applied AI, and software delivery through four projects and interactive architecture demonstrations.">
+  <link rel="canonical" href="https://manan-2805.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Manan Prajapati | Backend Developer, DevOps &amp; Applied AI">
+  <meta property="og:description" content="Manan Prajapati’s engineering portfolio. Explore backend systems, applied AI, and software delivery through four projects and interactive architecture demonstrations.">
+  <meta property="og:url" content="https://manan-2805.github.io/portfolio/">
+  <meta property="og:image" content="https://manan-2805.github.io/portfolio/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Manan Prajapati, Backend Developer, DevOps and Applied AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manan Prajapati | Backend Developer, DevOps &amp; Applied AI">
+  <meta name="twitter:description" content="Manan Prajapati’s engineering portfolio. Explore backend systems, applied AI, and software delivery through four projects and interactive architecture demonstrations.">
+  <meta name="twitter:image" content="https://manan-2805.github.io/portfolio/assets/social.jpg">
+  <meta name="twitter:image:alt" content="Manan Prajapati, Backend Developer, DevOps and Applied AI">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/materials.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <script src="scripts/theme-bootstrap.js"></script>
+  <script type="module" src="scripts/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Manan Prajapati",
+    "jobTitle": "Backend Developer",
+    "url": "https://manan-2805.github.io/portfolio/",
+    "sameAs": ["https://github.com/Manan-2805"]
+  }
+  </script>
 </head>
-
 <body>
-
-    <!-- ─── AURORA ─────────────────────────────────────────── -->
-    <div id="aurora" aria-hidden="true">
-        <div class="orb"></div>
-        <div class="orb"></div>
-        <div class="orb"></div>
-        <div class="orb"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="nav-shell material-optical" data-optical="navigation">
+      <a class="wordmark" href="#main" aria-label="Manan Prajapati"><span class="monogram" aria-hidden="true">MP</span><span>Manan Prajapati</span></a>
+      <label class="theme-control" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg><span class="sr-only">Color theme</span>
+        <select id="theme-select"><option value="system">System</option><option value="dark">Dark</option><option value="light">Light</option></select>
+      </label>
+      <button class="menu-toggle button" type="button" aria-controls="site-nav" aria-expanded="false" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Menu</button>
+      <nav id="site-nav" aria-label="Portfolio">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#pipeline">Pipeline</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#terminal">Terminal</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
+  <script src="scripts/navigation-bootstrap.js"></script>
 
-    <!-- ─── PRELOADER ──────────────────────────────────────── -->
-    <div id="preloader" role="status" aria-label="Loading portfolio">
-        <div class="pre-logo">MP</div>
-        <div class="pre-bar">
-            <div class="pre-fill"></div>
+  <main id="main" tabindex="-1">
+    <section id="top" class="hero" aria-labelledby="name">
+      <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-greeting" data-hero-reveal>Hi, I’m</p>
+          <h1 id="name"><span data-hero-reveal>Manan</span> <span data-hero-reveal>Prajapati<span class="hero-period" aria-hidden="true">.</span></span></h1>
+          <p class="hero-role" data-hero-reveal>Backend Developer <span aria-hidden="true">|</span> DevOps &amp; Applied AI</p>
+          <p class="hero-intro" data-hero-reveal>I build Python and FastAPI backends, full-stack applications, and the workflows that test and ship them. My projects span voice assistants, local spreadsheet analysis, and container delivery with Docker and Kubernetes.</p>
+          <div class="hero-actions" data-hero-reveal>
+            <a class="button primary" href="#projects">Explore projects <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+            <a class="button secondary" href="#contact">Get in touch <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+            <!-- After owner approval and file upload, activate:
+            <a class="button secondary" href="assets/resume.pdf" id="resume-link" download>Download resume</a>
+            -->
+          </div>
         </div>
-    </div>
-
-
-
-    <!-- ─── NAV ────────────────────────────────────────────── -->
-    <nav id="navbar" role="navigation" aria-label="Main navigation">
-        <a href="#hero" class="nav-logo" aria-label="Manan Prajapati — home">MP</a>
-        <div class="nav-links" role="list">
-            <a href="#timeline" role="listitem">Journey</a>
-            <a href="#projects" role="listitem">Projects</a>
-            <a href="#contact" role="listitem">Contact</a>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px">
-            <button class="theme-btn" id="theme-toggle" aria-label="Toggle light/dark theme">🌙</button>
-            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-    <div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
-        <a href="#timeline">Journey</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </div>
-
-    <!-- ─── HERO ────────────────────────────────────────────── -->
-    <section id="hero" aria-labelledby="hero-name">
-        <div class="hero-inner">
-            <div class="hero-text">
-                <p class="hero-greeting" id="hero-greeting">Hello, I'm</p>
-                <h1 class="hero-name" id="hero-name">
-                    <span class="word"><span class="char">M</span><span class="char">a</span><span
-                            class="char">n</span><span class="char">a</span><span class="char">n</span></span>
-                    <span style="display:inline"> </span>
-                    <span class="word"><span class="char">P</span><span class="char">r</span><span
-                            class="char">a</span><span class="char">j</span><span class="char">a</span><span
-                            class="char">p</span><span class="char">a</span><span class="char">t</span><span
-                            class="char">i</span></span>
-                </h1>
-                <p class="hero-role" id="hero-role">Backend Developer &amp; AI Engineer</p>
-                <p class="hero-bio" id="hero-bio">Final-year Computer Science student and backend-focused developer who
-                    ships production-grade systems. I build AI pipelines, Clean-Architecture backends with
-                    observability, and cross-platform desktop apps.</p>
-                <div class="hero-ctas" id="hero-ctas">
-                    <a href="#projects" class="btn-primary">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.5">
-                            <path d="M3 7h18M3 12h18M3 17h18" />
-                        </svg>
-                        View Projects
-                    </a>
-                    <a href="#contact" class="btn-secondary">Contact Me →</a>
-                </div>
+        <figure class="hero-visual" data-hero-visual>
+          <span class="orbit orbit-outer" aria-hidden="true"></span>
+          <span class="orbit orbit-inner" aria-hidden="true"></span>
+          <span class="orbit-point point-top" aria-hidden="true"></span>
+          <span class="orbit-point point-bottom" aria-hidden="true"></span>
+          <div class="portrait-shell">
+            <div class="portrait-ring">
+              <img src="assets/portrait-320.webp" srcset="assets/portrait-320.webp 320w, assets/portrait-640.webp 640w"
+                sizes="(max-width: 42rem) 34vw, (max-width: 62rem) 26vw, 276px"
+                width="640" height="640" alt="Portrait of Manan Prajapati" fetchpriority="high">
             </div>
-            <div class="hero-photo-wrap" aria-hidden="true">
-                <img src="./assets/image.png" alt="Manan Prajapati portrait" loading="eager">
-            </div>
-        </div>
+          </div>
+          <figcaption>Backends <span></span> Applied AI <span></span> Delivery</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- ─── SKILLS CAROUSEL ─────────────────────────────────── -->
-    <section id="skills" aria-label="Technology skills">
-        <div class="carousel-fade left" aria-hidden="true"></div>
-        <div class="carousel-fade right" aria-hidden="true"></div>
-        <div class="carousel-track" role="list">
-            <!-- First set -->
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🟢</span>Python</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🔷</span>TypeScript</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🔺</span>FastAPI</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🦀</span>C#</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🐘</span>PostgreSQL</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🔥</span>Redis</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🐳</span>Docker</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">☁️</span>AWS</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">⚛️</span>React</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🧪</span>Pytest</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🚀</span>CI/CD</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🎨</span>OpenCV &amp; AI</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">🎭</span>Celery</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">📐</span>Kubernetes</div>
-            <div class="skill-pill" role="listitem"><span class="skill-icon">💨</span>OpenTelemetry</div>
-            <!-- Duplicate for seamless loop -->
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🟢</span>Python</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🔷</span>TypeScript
-            </div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🔺</span>FastAPI</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🦀</span>C#</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🐘</span>PostgreSQL
-            </div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🔥</span>Redis</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🐳</span>Docker</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">☁️</span>AWS</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">⚛️</span>React</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🧪</span>Pytest</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🚀</span>CI/CD</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🎨</span>OpenCV &amp; AI
-            </div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">🎭</span>Celery</div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">📐</span>Kubernetes
-            </div>
-            <div class="skill-pill" role="listitem" aria-hidden="true"><span class="skill-icon">💨</span>OpenTelemetry
-            </div>
-        </div>
+    <section class="technology wrap" aria-labelledby="technology-title">
+      <div class="technology-heading">
+        <h2 id="technology-title">Tools behind the work</h2>
+        <button class="motion-toggle button" type="button" aria-pressed="false" hidden>Pause technology strip</button>
+      </div>
+      <section class="technology-viewport" tabindex="0" aria-label="Technology logos">
+        <ul class="tech-list">
+          <li><img src="assets/technologies/python.svg" width="22" height="22" alt=""><span>Python</span></li><li><img src="assets/technologies/fastapi.svg" width="22" height="22" alt=""><span>FastAPI</span></li><li><img src="assets/technologies/typescript.svg" width="22" height="22" alt=""><span>TypeScript</span></li><li><img src="assets/technologies/javascript.svg" width="22" height="22" alt=""><span>JavaScript</span></li><li><img src="assets/technologies/react.svg" width="22" height="22" alt=""><span>React</span></li><li><img src="assets/technologies/postgresql.svg" width="22" height="22" alt=""><span>PostgreSQL</span></li><li><img src="assets/technologies/redis.svg" width="22" height="22" alt=""><span>Redis</span></li><li><img src="assets/technologies/docker.svg" width="22" height="22" alt=""><span>Docker</span></li><li><img src="assets/technologies/kubernetes.svg" width="22" height="22" alt=""><span>Kubernetes</span></li><li><img src="assets/technologies/githubactions.svg" width="22" height="22" alt=""><span>GitHub Actions</span></li><li><img src="assets/technologies/celery.svg" width="22" height="22" alt=""><span>Celery</span></li><li><img src="assets/technologies/duckdb.svg" width="22" height="22" alt=""><span>DuckDB</span></li><li><img src="assets/technologies/electron.svg" width="22" height="22" alt=""><span>Electron</span></li><li><img src="assets/technologies/ollama.svg" width="22" height="22" alt=""><span>Ollama</span></li><li><img src="assets/technologies/pytest.svg" width="22" height="22" alt=""><span>pytest</span></li><li><img src="assets/technologies/playwright.svg" width="22" height="22" alt=""><span>Playwright</span></li><li><img src="assets/technologies/prometheus.svg" width="22" height="22" alt=""><span>Prometheus</span></li>
+        </ul>
+      </section>
     </section>
 
-    <!-- ─── TIMELINE ────────────────────────────────────────── -->
-    <section id="timeline" aria-labelledby="timeline-title">
-        <div class="section-inner">
-            <p class="section-label reveal">My Journey</p>
-            <h2 class="section-title reveal" id="timeline-title">A thread through time</h2>
+    <section id="projects" class="wrap section" aria-labelledby="projects-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="projects-title">Featured engineering projects</h2>
+        <p>Voice-first commerce, spreadsheet analysis, personal finance, and a container release lab.</p>
+      </div>
+      <div class="project-grid">
 
-            <div class="timeline-wrap" id="timeline-wrap">
-                <!-- SVG line drawn by scroll -->
-                <div id="timeline-svg-container" aria-hidden="true">
-                    <svg id="timeline-svg" viewBox="0 0 60 800" xmlns="http://www.w3.org/2000/svg"
-                        preserveAspectRatio="xMidYMin meet">
-                        <!-- Background track -->
-                        <path id="tl-track" d="M30,20 C30,20 30,780 30,780" fill="none" stroke="rgba(124,106,240,0.1)"
-                            stroke-width="2" />
-                        <!-- Progress line (drawn via dashoffset) -->
-                        <path id="tl-progress" d="M30,20 C30,20 30,780 30,780" fill="none" stroke="url(#tlgrad)"
-                            stroke-width="2" stroke-linecap="round" />
-                        <!-- Gradient -->
-                        <defs>
-                            <linearGradient id="tlgrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#7c6af0" />
-                                <stop offset="100%" stop-color="#06b6d4" />
-                            </linearGradient>
-                            <filter id="glow-filter">
-                                <feGaussianBlur stdDeviation="3" result="blur" />
-                                <feMerge>
-                                    <feMergeNode in="blur" />
-                                    <feMergeNode in="SourceGraphic" />
-                                </feMerge>
-                            </filter>
-                        </defs>
-                        <!-- Moving dot -->
-                        <circle id="tl-dot" cx="30" cy="20" r="7" fill="#7c6af0" filter="url(#glow-filter)">
-                            <animate attributeName="r" values="7;9;7" dur="2s" repeatCount="indefinite" />
-                        </circle>
-                        <!-- Year nodes are dynamically generated by JS -->
-                    </svg>
-                </div>
-
-                <!-- Timeline items -->
-                <div class="tl-items" id="tl-items">
-
-                    <!-- 2020 -->
-                    <div class="tl-item" data-year="2020">
-                        <div class="tl-year-label">2020</div>
-                        <div class="tl-card">
-                            <p class="tl-type">🎓 Education</p>
-                            <h3 class="tl-title">10th Standard</h3>
-                            <p class="tl-org">Shree Swaminarayan School, Bhuj</p>
-                            <p class="tl-desc">Completed secondary education with a percentage of 98.89%.</p>
-                            <div class="tl-tags"><span class="tl-tag">Science</span><span
-                                    class="tl-tag">Mathematics</span></div>
-                        </div>
-                    </div>
-
-                    <!-- 2022 -->
-                    <div class="tl-item" data-year="2022">
-                        <div class="tl-year-label">2022</div>
-                        <div class="tl-card">
-                            <p class="tl-type">🎓 Education</p>
-                            <h3 class="tl-title">12th Standard — Science</h3>
-                            <p class="tl-org">Shree Swaminarayan Science School, Bhuj</p>
-                            <p class="tl-desc">Completed higher secondary education in Science stream with 89.08
-                                percentile.</p>
-                            <div class="tl-tags"><span class="tl-tag">Physics</span><span
-                                    class="tl-tag">Chemistry</span><span class="tl-tag">Mathematics</span></div>
-                        </div>
-                    </div>
-
-                    <!-- 2022 (B.Tech) -->
-                    <div class="tl-item" data-year="2022">
-                        <div class="tl-year-label">2022</div>
-                        <div class="tl-card">
-                            <p class="tl-type">🎓 Education</p>
-                            <h3 class="tl-title">B.Tech in Computer Science</h3>
-                            <p class="tl-org">L.J. Institute of Engineering &amp; Technology · 2022 – 2026</p>
-                            <p class="tl-desc">Completed all course requirements. Final CGPI: 8.54
-                                Original degree expected December 2026.</p>
-                            <div class="tl-tags"><span class="tl-tag">Computer Science</span><span
-                                    class="tl-tag">Software Engineering</span></div>
-                        </div>
-                    </div>
-
-                    <!-- 2024 -->
-                    <div class="tl-item" data-year="2024">
-                        <div class="tl-year-label">2024</div>
-                        <div class="tl-card">
-                            <p class="tl-type">💼 Experience</p>
-                            <h3 class="tl-title">Software Professional Intern &rarr; Associate</h3>
-                            <p class="tl-org">Webosphere, Ahmedabad · Nov 2024 – Apr 2026</p>
-                            <p class="tl-desc">Developed production-grade systems: Playwright-based QA automation tool,
-                                semantic RAG chatbot with voice Q&amp;A, passive liveness face authentication, and .NET
-                                Core REST API restructures.</p>
-                            <div class="tl-tags"><span class="tl-tag">FastAPI</span><span
-                                    class="tl-tag">React</span><span class="tl-tag">PostgreSQL</span><span
-                                    class="tl-tag">.NET Core</span><span class="tl-tag">Docker</span><span
-                                    class="tl-tag">AWS</span></div>
-                        </div>
-                    </div>
-
-                    <!-- Present -->
-                    <div class="tl-item" data-year="2026">
-                        <div class="tl-year-label">2026 ✦</div>
-                        <div class="tl-card"
-                            style="border-color:rgba(124,106,240,0.3);box-shadow:var(--glass-shadow),0 0 40px rgba(124,106,240,0.1)">
-                            <p class="tl-type">✨ Now</p>
-                            <h3 class="tl-title">Open to Collaboration</h3>
-                            <p class="tl-org">Available for select projects</p>
-                            <p class="tl-desc">Currently exploring backend and AI engineering roles at product-led
-                                companies. If you are building something challenging, let's connect.</p>
-                            <div class="tl-tags"><span class="tl-tag">Backend</span><span class="tl-tag">AI
-                                    Engineering</span><span class="tl-tag">Full-Time</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <article class="project-card grocerygenie material-panel" id="grocerygenie" aria-labelledby="grocerygenie-name" data-project="grocerygenie" data-tilt data-reveal>
+        <figure class="project-art">
+          <img src="assets/illustrations/grocerygenie.svg" width="640" height="300" alt="" loading="lazy" decoding="async">
+          <figcaption><span>Architecture illustration</span><span>Microphone → speech → tools → marketplace</span></figcaption>
+        </figure>
+        <div class="project-copy">
+          <div class="project-context"><span>Applied AI &amp; voice</span><span class="project-status">Marketplace prototype</span></div>
+          <h3 id="grocerygenie-name">GroceryGenie</h3>
+          <p class="project-intro">A grocery marketplace with a hands-free assistant for shopping and seller tasks.</p>
+          <ul class="project-highlights">
+            <li>Browser audio moves over WebSockets for local transcription and spoken replies.</li><li>Text and voice share conversation state. Typed tools preview changes before confirmation.</li><li>Simulated checkout commits stock, orders, and seller fulfillment together.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            <li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Canary</li><li>Piper</li>
+          </ul>
+          <details class="project-details">
+            <summary>Engineering details<span class="sr-only"> for GroceryGenie</span></summary>
+            <p>Voice Mode uses AudioWorklet capture. Listening resumes after playback. The same assistant handles text and voice, using local commands or a configured hosted planner. Marketplace writes reuse the same transactional operations.</p>
+          </details>
+          <a class="source-link" href="https://github.com/Manan-2805/GroceryGenie">View GroceryGenie on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <!-- Activate when authentic GroceryGenie media has been reviewed.
+          <section class="project-media" data-project-media aria-label="GroceryGenie screenshots and demonstration">
+            <figure>
+              <a href="assets/projects/grocerygenie/screenshot-01.webp" data-enlarge>
+                <img src="assets/projects/grocerygenie/screenshot-01.webp" width="1440" height="900" alt="GroceryGenie application screenshot" loading="lazy">
+              </a>
+              <figcaption>Replace with the verified screenshot caption.</figcaption>
+            </figure>
+            <video controls playsinline preload="none" poster="assets/projects/grocerygenie/poster.webp" aria-label="GroceryGenie demonstration">
+              <source src="assets/projects/grocerygenie/demo.webm" type="video/webm">
+              <source src="assets/projects/grocerygenie/demo.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="assets/projects/grocerygenie/demo.en.vtt" default>
+              <a href="assets/projects/grocerygenie/demo.mp4">Download the GroceryGenie recording</a>
+            </video>
+          </section>
+          -->
         </div>
+      </article>
+      <article class="project-card sheetmind material-panel" id="sheetmind" aria-labelledby="sheetmind-name" data-project="sheetmind" data-tilt data-reveal>
+        <figure class="project-art">
+          <img src="assets/illustrations/sheetmind.svg" width="640" height="300" alt="" loading="lazy" decoding="async">
+          <figcaption><span>Architecture illustration</span><span>Workbook → model → SQL checks → DuckDB</span></figcaption>
+        </figure>
+        <div class="project-copy">
+          <div class="project-context"><span>AI &amp; data engineering</span><span class="project-status">Testing &amp; optimization</span></div>
+          <h3 id="sheetmind-name">SheetMind</h3>
+          <p class="project-intro">A desktop workspace for asking questions about spreadsheets and turning results into charts.</p>
+          <ul class="project-highlights">
+            <li>Electron starts a local FastAPI process, where imported worksheets and CSV data live in DuckDB.</li><li>A configured Ollama or OpenAI-compatible provider proposes SQL. The desktop service checks and runs supported queries.</li><li>The separate website serves documentation and installer downloads.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            <li>Electron</li><li>React</li><li>FastAPI</li><li>DuckDB</li><li>Ollama</li>
+          </ul>
+          <details class="project-details">
+            <summary>Engineering details<span class="sr-only"> for SheetMind</span></summary>
+            <p>The desktop app also supports workbook drafts, saved queries, dashboards, and exports. The web stack runs a separate FastAPI service with PostgreSQL. Local model use requires setup. Packaging support varies by platform and build.</p>
+          </details>
+          <a class="source-link" href="https://github.com/Manan-2805/SheetMind">View SheetMind on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <!-- Activate when authentic SheetMind media has been reviewed.
+          <section class="project-media" data-project-media aria-label="SheetMind screenshots and demonstration">
+            <figure>
+              <a href="assets/projects/sheetmind/screenshot-01.webp" data-enlarge>
+                <img src="assets/projects/sheetmind/screenshot-01.webp" width="1440" height="900" alt="SheetMind application screenshot" loading="lazy">
+              </a>
+              <figcaption>Replace with the verified screenshot caption.</figcaption>
+            </figure>
+            <video controls playsinline preload="none" poster="assets/projects/sheetmind/poster.webp" aria-label="SheetMind demonstration">
+              <source src="assets/projects/sheetmind/demo.webm" type="video/webm">
+              <source src="assets/projects/sheetmind/demo.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="assets/projects/sheetmind/demo.en.vtt" default>
+              <a href="assets/projects/sheetmind/demo.mp4">Download the SheetMind recording</a>
+            </video>
+          </section>
+          -->
+        </div>
+      </article>
+      <article class="project-card spendwise material-panel" id="spendwise" aria-labelledby="spendwise-name" data-project="spendwise" data-tilt data-reveal>
+        <figure class="project-art">
+          <img src="assets/illustrations/spendwise.svg" width="640" height="300" alt="" loading="lazy" decoding="async">
+          <figcaption><span>Architecture illustration</span><span>React → FastAPI → services → PostgreSQL</span></figcaption>
+        </figure>
+        <div class="project-copy">
+          <div class="project-context"><span>Backend &amp; full-stack engineering</span><span class="project-status">Implementation complete</span></div>
+          <h3 id="spendwise-name">SpendWise</h3>
+          <p class="project-intro">A personal finance app for recording income and expenses and understanding monthly spending.</p>
+          <ul class="project-highlights">
+            <li>A React dashboard and filterable ledger read categorized transactions from a FastAPI service.</li><li>Services and repositories separate business rules from PostgreSQL queries.</li><li>Redis caches reports and backs Celery worker jobs. The stabilization branch adds a PostgreSQL email outbox.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            <li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Redis</li><li>Celery</li>
+          </ul>
+          <details class="project-details">
+            <summary>Engineering details<span class="sr-only"> for SpendWise</span></summary>
+            <p>The stabilization branch persists account email jobs alongside account changes. A worker claims pending jobs and retries eligible failures. Its verification report covers disposable PostgreSQL, browser tests, Docker smoke tests, and a restore drill.</p>
+          </details>
+          <a class="source-link" href="https://github.com/Manan-2805/SpendWise">View SpendWise on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <!-- Activate when authentic SpendWise media has been reviewed.
+          <section class="project-media" data-project-media aria-label="SpendWise screenshots and demonstration">
+            <figure>
+              <a href="assets/spendwise-dashboard.webp" data-enlarge>
+                <img src="assets/spendwise-dashboard.webp" width="960" height="804" alt="SpendWise application screenshot" loading="lazy">
+              </a>
+              <figcaption>Replace with the verified screenshot caption.</figcaption>
+            </figure>
+            <video controls playsinline preload="none" poster="assets/projects/spendwise/poster.webp" aria-label="SpendWise demonstration">
+              <source src="assets/projects/spendwise/demo.webm" type="video/webm">
+              <source src="assets/projects/spendwise/demo.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="assets/projects/spendwise/demo.en.vtt" default>
+              <a href="assets/projects/spendwise/demo.mp4">Download the SpendWise recording</a>
+            </video>
+          </section>
+          -->
+        </div>
+      </article>
+      <article class="project-card todosphere material-panel" id="todosphere" aria-labelledby="todosphere-name" data-project="todosphere" data-tilt data-reveal>
+        <figure class="project-art">
+          <img src="assets/illustrations/todosphere.svg" width="640" height="300" alt="" loading="lazy" decoding="async">
+          <figcaption><span>Architecture illustration</span><span>Checks → signed images → KinD → release gate</span></figcaption>
+        </figure>
+        <div class="project-copy">
+          <div class="project-context"><span>DevOps &amp; software delivery</span><span class="project-status">Implementation complete</span></div>
+          <h3 id="todosphere-name">TodoSphere</h3>
+          <p class="project-intro">A task manager that also demonstrates how an application moves from a pull request to a qualified container release.</p>
+          <ul class="project-highlights">
+            <li>Task changes and their audit records commit together. A background scheduler handles deadlines.</li><li>The delivery pipeline publishes scanned candidate images to GHCR and verifies their digests in hosted KinD.</li><li>A signed lab result gates the main pull request. Routing rollback is implemented and fixture-tested.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            <li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li>
+          </ul>
+          <details class="project-details">
+            <summary>Engineering details<span class="sr-only"> for TodoSphere</span></summary>
+            <p>The lab exercises browsers, bounded load, autoscaling, and Prometheus. LocalStack simulates S3. Fresh-cluster verification exercises first activation. A two-release rehearsal is needed to measure continuity during cutover.</p>
+          </details>
+          <a class="source-link" href="https://github.com/Manan-2805/TodoSphere">View TodoSphere on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <!-- Activate when authentic TodoSphere media has been reviewed.
+          <section class="project-media" data-project-media aria-label="TodoSphere screenshots and demonstration">
+            <figure>
+              <a href="assets/projects/todosphere/screenshot-01.webp" data-enlarge>
+                <img src="assets/projects/todosphere/screenshot-01.webp" width="1440" height="900" alt="TodoSphere application screenshot" loading="lazy">
+              </a>
+              <figcaption>Replace with the verified screenshot caption.</figcaption>
+            </figure>
+            <video controls playsinline preload="none" poster="assets/projects/todosphere/poster.webp" aria-label="TodoSphere demonstration">
+              <source src="assets/projects/todosphere/demo.webm" type="video/webm">
+              <source src="assets/projects/todosphere/demo.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="assets/projects/todosphere/demo.en.vtt" default>
+              <a href="assets/projects/todosphere/demo.mp4">Download the TodoSphere recording</a>
+            </video>
+          </section>
+          -->
+        </div>
+      </article>
+      </div>
     </section>
 
-    <!-- ─── PROJECTS ────────────────────────────────────────── -->
-    <section id="projects" aria-labelledby="projects-title">
-        <div class="section-inner">
-            <p class="section-label reveal">Selected Work</p>
-            <h2 class="section-title reveal" id="projects-title">Things I've built</h2>
-            <div class="projects-grid">
-
-                <article class="project-card reveal" aria-label="TodoSphere project">
-                    <div class="project-card-inner">
-                        <p class="proj-num">01 / 08</p>
-                        <h3 class="proj-title">TodoSphere</h3>
-                        <p class="proj-desc">Full-stack task management application built with FastAPI, React 19 and
-                            TypeScript. Features a dual-gate CI/CD pipeline, automated revert, Docker Compose and KinD
-                            Kubernetes orchestration, status transitions, and S3-compatible attachment uploads.</p>
-                        <div class="proj-tags">
-                            <span class="proj-tag">FastAPI</span>
-                            <span class="proj-tag">React 19</span>
-                            <span class="proj-tag">TypeScript</span>
-                            <span class="proj-tag">PostgreSQL</span>
-                            <span class="proj-tag">Redis</span>
-                            <span class="proj-tag">Docker</span>
-                        </div>
-                        <a href="https://github.com/Manan-2805/To-Do-Application" class="proj-link" target="_blank"
-                            rel="noopener noreferrer">
-                            View on GitHub
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5">
-                                <path d="M7 17L17 7M7 7h10v10" />
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal" aria-label="SheetMind project" style="animation-delay:0.05s">
-                    <div class="project-card-inner">
-                        <p class="proj-num">02 / 08</p>
-                        <h3 class="proj-title">SheetMind</h3>
-                        <p class="proj-desc">Cross-platform desktop and web application to query, visualize and export
-                            Excel data using natural language. Uses OpenAI or a local Ollama model, DuckDB for fast
-                            analytics, and offers zero-setup local execution.</p>
-                        <div class="proj-tags">
-                            <span class="proj-tag">Electron</span>
-                            <span class="proj-tag">React</span>
-                            <span class="proj-tag">TypeScript</span>
-                            <span class="proj-tag">FastAPI</span>
-                            <span class="proj-tag">DuckDB</span>
-                            <span class="proj-tag">Ollama</span>
-                        </div>
-                        <a href="https://github.com/Manan-2805/SheetMind" class="proj-link" target="_blank"
-                            rel="noopener noreferrer">
-                            View on GitHub
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5">
-                                <path d="M7 17L17 7M7 7h10v10" />
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal" aria-label="NexDoc project" style="animation-delay:0.1s">
-                    <div class="project-card-inner">
-                        <p class="proj-num">03 / 08</p>
-                        <h3 class="proj-title">NexDoc</h3>
-                        <p class="proj-desc">Self-hosted document management and workflow automation platform with
-                            RBAC, AI bots, voice commands, HRMS modules, electronic signatures, and natural-language
-                            data analysis. Built with Clean Architecture and agentic LLM pipelines.</p>
-                        <div class="proj-tags">
-                            <span class="proj-tag">FastAPI</span>
-                            <span class="proj-tag">React 19</span>
-                            <span class="proj-tag">PostgreSQL</span>
-                            <span class="proj-tag">Redis</span>
-                            <span class="proj-tag">LangChain</span>
-                            <span class="proj-tag">Tailwind</span>
-                        </div>
-                        <a href="https://github.com/Manan-2805/nexdoc" class="proj-link" target="_blank"
-                            rel="noopener noreferrer">
-                            View on GitHub
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5">
-                                <path d="M7 17L17 7M7 7h10v10" />
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal" aria-label="SpendWise API project" style="animation-delay:0.15s">
-                    <div class="project-card-inner">
-                        <p class="proj-num">04 / 08</p>
-                        <h3 class="proj-title">SpendWise API</h3>
-                        <p class="proj-desc">Production-ready personal expense tracker REST API built on Clean
-                            Architecture with strict Repository &amp; Service separation, async SQLAlchemy, Celery +
-                            Redis workers, Docker packaging, and OpenTelemetry observability.</p>
-                        <div class="proj-tags">
-                            <span class="proj-tag">FastAPI</span>
-                            <span class="proj-tag">PostgreSQL</span>
-                            <span class="proj-tag">Redis</span>
-                            <span class="proj-tag">Celery</span>
-                            <span class="proj-tag">Docker</span>
-                            <span class="proj-tag">OpenTelemetry</span>
-                        </div>
-                        <a href="https://github.com/Manan-2805/SpendWise" class="proj-link" target="_blank"
-                            rel="noopener noreferrer">
-                            View on GitHub
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5">
-                                <path d="M7 17L17 7M7 7h10v10" />
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal" aria-label="GroceryGenie project" style="animation-delay:0.2s">
-                    <div class="project-card-inner">
-                        <p class="proj-num">05 / 08</p>
-                        <h3 class="proj-title">GroceryGenie</h3>
-                        <p class="proj-desc">Voice-first AI grocery shopping assistant with a FastAPI backend and
-                            React 19 frontend. Features hybrid RRF search across Qdrant vectors and PostgreSQL BM25,
-                            Neo4j store-layout awareness, seller dashboard, and safety-first allergen guardrails.</p>
-                        <div class="proj-tags">
-                            <span class="proj-tag">FastAPI</span>
-                            <span class="proj-tag">React 19</span>
-                            <span class="proj-tag">PostgreSQL</span>
-                            <span class="proj-tag">Qdrant</span>
-                            <span class="proj-tag">Neo4j</span>
-                            <span class="proj-tag">AI Agents</span>
-                        </div>
-                        <a href="https://github.com/Manan-2805/GroceryGenie" class="proj-link" target="_blank"
-                            rel="noopener noreferrer">
-                            View on GitHub
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5">
-                                <path d="M7 17L17 7M7 7h10v10" />
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal" aria-label="TransitOps project" style="animation-delay:0.25s">
-                    <div class="project-card-inner">
-                        <p class="proj-num">06 / 08</p>
-                        <h3 class="proj-title">TransitOps</h3>
-                        <p class="proj-desc">Smart Transport Operations Platform built for a Odoo hackathon. Includes a
-                            server-side rule engine, Smart Dispatch scorer for vehicle/driver ranking, compliance radar
-                            for expiring licenses, and live cost/ROI views per vehicle.</p>
-                        <div class="proj-tags">
-                            <span class="proj-tag">TypeScript</span>
-                            <span class="proj-tag">Python</span>
-                            <span class="proj-tag">FastAPI</span>
-                            <span class="proj-tag">React</span>
-                            <span class="proj-tag">Docker</span>
-                            <span class="proj-tag">Hackathon</span>
-                        </div>
-                        <a href="https://github.com/MagniModi385/TransitOps" class="proj-link" target="_blank"
-                            rel="noopener noreferrer">
-                            View on GitHub
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5">
-                                <path d="M7 17L17 7M7 7h10v10" />
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal" aria-label="InsightHub project" style="animation-delay:0.3s">
-                    <div class="project-card-inner">
-                        <p class="proj-num">07 / 08</p>
-                        <h3 class="proj-title">InsightHub</h3>
-                        <p class="proj-desc">AI-powered, voice-first document and knowledge management platform. Clean
-                            Architecture FastAPI backend with PostgreSQL and Redis, plus a React + TypeScript frontend
-                            using Tailwind CSS. Supports quizzes, smart Excel reports, and daily web insights.</p>
-                        <div class="proj-tags">
-                            <span class="proj-tag">FastAPI</span>
-                            <span class="proj-tag">React</span>
-                            <span class="proj-tag">TypeScript</span>
-                            <span class="proj-tag">PostgreSQL</span>
-                            <span class="proj-tag">Redis</span>
-                            <span class="proj-tag">Tailwind</span>
-                        </div>
-                        <a href="https://github.com/Manan-2805/InsightHub" class="proj-link" target="_blank"
-                            rel="noopener noreferrer">
-                            View on GitHub
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5">
-                                <path d="M7 17L17 7M7 7h10v10" />
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card reveal" aria-label="AirDraw project" style="animation-delay:0.35s">
-                    <div class="project-card-inner">
-                        <p class="proj-num">08 / 08</p>
-                        <h3 class="proj-title">AirDraw</h3>
-                        <p class="proj-desc">Real-time hand gesture drawing application using a webcam. Tracks hand
-                            landmarks with MediaPipe, renders strokes via OpenCV, recognizes handwriting with EasyOCR,
-                            and solves mathematical equations from air-written input.</p>
-                        <div class="proj-tags">
-                            <span class="proj-tag">Python</span>
-                            <span class="proj-tag">OpenCV</span>
-                            <span class="proj-tag">MediaPipe</span>
-                            <span class="proj-tag">EasyOCR</span>
-                            <span class="proj-tag">PyTorch</span>
-                        </div>
-                        <a href="https://github.com/Manan-2805/AirDraw" class="proj-link" target="_blank"
-                            rel="noopener noreferrer">
-                            View on GitHub
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5">
-                                <path d="M7 17L17 7M7 7h10v10" />
-                            </svg>
-                        </a>
-                    </div>
-                </article>
-
-            </div>
-        </div>
+    <section id="architecture" class="wrap section" aria-labelledby="architecture-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="architecture-title">Follow a request</h2>
+        <p>Trace how each project moves data. Pick a component or play a flow.</p>
+      </div>
+      <div class="demo material-panel" data-architecture-ui hidden></div>
+      <details class="flow-reference" open data-fallback>
+        <summary>Architecture flow outlines</summary>
+        <ul>
+          <li><strong>GroceryGenie.</strong> Browser audio reaches local speech recognition over WebSockets. A shared assistant runs typed tools and returns a spoken reply.</li>
+          <li><strong>SheetMind.</strong> Electron starts a local API. A configured model proposes SQL, the app checks it, and DuckDB queries imported tables. The separate web app provides documentation and downloads.</li>
+          <li><strong>SpendWise.</strong> A React form posts to FastAPI. Services use repositories to commit the transaction in PostgreSQL and return the result to the dashboard.</li>
+          <li><strong>TodoSphere.</strong> An authenticated task update reaches the service layer. PostgreSQL commits the task and its audit record together.</li>
+        </ul>
+      </details>
     </section>
 
-    <!-- ─── CONTACT ─────────────────────────────────────────── -->
-    <section id="contact" aria-labelledby="contact-title">
-        <div class="section-inner">
-            <p class="section-label reveal" style="text-align:center">Get In Touch</p>
-            <h2 class="section-title reveal" id="contact-title" style="text-align:center">Let's
-                build
-                something<br>remarkable.</h2>
-            <div class="contact-glass reveal">
-                <p class="contact-sub">I'm selectively available for senior engineering roles,
-                    founding engineer
-                    positions, and creative freelance projects. If you have something worth
-                    building, I'd love to hear
-                    about it.</p>
-                <a href="mailto:mananprajapati2805@gmail.com" class="contact-email">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                    mananprajapati2805@gmail.com
-                </a>
-                <div class="social-links" role="list" aria-label="Social media links">
-                    <!-- GitHub -->
-                    <a href="https://github.com/Manan-2805" class="social-link" target="_blank"
-                        rel="noopener noreferrer" aria-label="GitHub profile" role="listitem">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                        </svg>
-                    </a>
-                    <!-- LinkedIn -->
-                    <a href="https://linkedin.com/in/manan-prajapati-12475a307" class="social-link" target="_blank"
-                        rel="noopener noreferrer" aria-label="LinkedIn profile" role="listitem">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                        </svg>
-                    </a>
-                    <!-- Instagram -->
-                    <a href="https://www.instagram.com/mananprajapati2805" class="social-link" target="_blank"
-                        rel="noopener noreferrer" aria-label="Instagram profile" role="listitem">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
+    <section id="pipeline" class="wrap section" aria-labelledby="pipeline-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="pipeline-title">From commit to candidate</h2>
+        <p>Explore TodoSphere’s delivery workflow, from pull request checks to a signed KinD lab result.</p>
+      </div>
+      <div class="demo pipeline material-panel" data-pipeline-ui hidden></div>
+      <details class="flow-reference" open data-fallback>
+        <summary>Pipeline flow outline</summary>
+        <ol>
+          <li>Read-only PR checks verify frontend and backend quality and PostgreSQL/Redis integration.</li>
+          <li>A development merge triggers same-commit checks, then candidate image builds and scans.</li>
+          <li>The workflow publishes the images to GHCR and attests the digest record.</li>
+          <li>A disposable KinD lab verifies the digests, migration, standby readiness, and the trial route.</li>
+          <li>The signed lab evidence gates the main PR. If verification fails after switching, the rollout code restores prior routing when available.</li>
+        </ol>
+      </details>
     </section>
 
-    <!-- ─── FOOTER ──────────────────────────────────────────── -->
-    <footer>
-        <p>© 2026 Manan Prajapati. Crafted with precision and care.</p>
-        <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll back to top">
-            ↑ Back to top
-        </button>
-    </footer>
+    <section id="skills" class="wrap section" aria-labelledby="skills-title">
+      <div class="section-heading" data-reveal><h2 id="skills-title">Technical skills</h2></div>
+      <dl class="skills-grid material-panel" data-skills>
+        <div><dt><img src="assets/technologies/python.svg" width="30" height="30" alt="" loading="lazy">Programming</dt><dd>Python, TypeScript, JavaScript, and SQL.</dd></div>
+        <div><dt><img src="assets/technologies/fastapi.svg" width="30" height="30" alt="" loading="lazy">Backend &amp; APIs</dt><dd>FastAPI REST and WebSocket services. .NET Core REST API work at Webosphere.</dd></div>
+        <div><dt><img src="assets/technologies/postgresql.svg" width="30" height="30" alt="" loading="lazy">Databases &amp; caching</dt><dd>PostgreSQL transactions, Redis caching, and DuckDB analytics in SheetMind.</dd></div>
+        <div><dt><img src="assets/technologies/docker.svg" width="30" height="30" alt="" loading="lazy">DevOps &amp; infrastructure</dt><dd>Docker, GitHub Actions, Kubernetes with KinD, and Prometheus in TodoSphere.</dd></div>
+        <div><dt><img src="assets/technologies/ollama.svg" width="30" height="30" alt="" loading="lazy">Applied AI &amp; speech</dt><dd>Configured LLMs, retrieval-based Q&amp;A, typed tools, local speech recognition and synthesis.</dd></div>
+        <div><dt><img src="assets/technologies/electron.svg" width="30" height="30" alt="" loading="lazy">Frontend &amp; desktop</dt><dd>React and TypeScript for application UIs, with Electron for SheetMind.</dd></div>
+        <div><dt><img src="assets/technologies/playwright.svg" width="30" height="30" alt="" loading="lazy">Testing &amp; quality</dt><dd>pytest integration tests and Playwright browser automation.</dd></div>
+        <div><dt><img src="assets/technologies/celery.svg" width="30" height="30" alt="" loading="lazy">Background processing</dt><dd>Celery account and maintenance jobs in SpendWise.</dd></div>
+      </dl>
+    </section>
 
-    <!-- ─── BACK TO TOP FLOATING ─────────────────────────────── -->
-    <div class="back-top-wrap" id="back-top-wrap" aria-hidden="true">
-        <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll back to top"
-            style="backdrop-filter:blur(10px);background:var(--glass-bg);border:1px solid var(--glass-border)">↑</button>
-    </div>
+    <section id="experience" class="wrap section" aria-labelledby="experience-title">
+      <div class="section-heading" data-reveal><h2 id="experience-title">Professional experience</h2></div>
+      <article class="experience material-panel" data-experience data-reveal>
+        <div class="experience-brand">
+          <span class="experience-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></svg></span>
+          <div>
+            <p class="experience-date"><time datetime="2024-11">November 2024</time> – <time datetime="2026-04">April 2026</time></p>
+            <h3>Webosphere</h3>
+            <p class="experience-role">Software Professional Intern to Associate</p>
+            <p class="muted">Ahmedabad</p>
+          </div>
+        </div>
+        <ul>
+          <li>Worked on Playwright-based QA automation.</li>
+          <li>Contributed to retrieval-based document Q&amp;A, voice interaction, and passive liveness features.</li>
+          <li>Helped restructure REST APIs in .NET Core.</li>
+        </ul>
+      </article>
+    </section>
 
-    <!-- ─── SCRIPTS ─────────────────────────────────────────── -->
-    <script>
-        (function () {
-            'use strict';
+    <section id="journey" class="wrap section journey" aria-labelledby="journey-title">
+      <div class="section-heading" data-reveal><h2 id="journey-title">A thread through time</h2></div>
+      <ol class="timeline" data-timeline>
+        <li class="milestone" data-education><time datetime="2020">2020</time><div class="milestone-card material-panel" data-reveal>
+          <h3>10th Standard</h3><p>Shree Swaminarayan School, Bhuj</p><p>98.89%</p>
+        </div></li>
+        <li class="milestone" data-education><time datetime="2022">2022</time><div class="milestone-card material-panel" data-reveal>
+          <h3>12th Standard, Science</h3><p>Shree Swaminarayan Science School, Bhuj</p><p>89.08 percentile</p>
+        </div></li>
+        <li class="milestone" data-education><time datetime="2022">2022–2026</time><div class="milestone-card material-panel" data-reveal>
+          <h3>B.Tech in Computer Science</h3><p>L.J. Institute of Engineering &amp; Technology</p><p>Course requirements completed. Final CGPI: 8.54.</p>
+        </div></li>
+        <li class="milestone"><time datetime="2024-11">2024–2026</time><div class="milestone-card material-panel" data-reveal>
+          <h3>Webosphere</h3><p>Software Professional Intern to Associate</p><a href="#experience">Read the work summary</a>
+        </div></li>
+      </ol>
+    </section>
 
-            /* ── Reduced motion check ── */
-            const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    <section id="experiments" class="wrap section" aria-labelledby="experiments-title">
+      <div class="section-heading" data-reveal><h2 id="experiments-title">Projects &amp; experiments</h2></div>
+      <div class="experiment-grid">
+        <article class="experiment material-panel" data-reveal><span>Computer vision experiment</span><h3><a href="https://github.com/Manan-2805/AirDraw">AirDraw</a></h3><p>Webcam gestures become strokes. OpenCV and MediaPipe handle motion and EasyOCR reads handwriting.</p></article>
+        <article class="experiment material-panel" data-reveal><span>Document workflow prototype</span><h3><a href="https://github.com/Manan-2805/nexdoc">Nexara AI</a></h3><p>A React and FastAPI prototype for documents, forms, workspaces, and roles, in the NexDoc repository.</p></article>
+        <article class="experiment material-panel" data-reveal><span>Knowledge-base prototype</span><h3><a href="https://github.com/Manan-2805/InsightHub">InsightHub</a></h3><p>A FastAPI and React experiment with document libraries and knowledge-base indexing.</p></article>
+      </div>
+    </section>
 
-            /* ── Theme ── */
-            const html = document.documentElement;
-            const themeBtn = document.getElementById('theme-toggle');
-            function applyTheme(t) {
-                html.setAttribute('data-theme', t);
-                themeBtn.textContent = t === 'dark' ? '🌙' : '☀️';
-                themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-            }
-            const saved = localStorage.getItem('mp-theme') || 'dark';
-            applyTheme(saved);
-            themeBtn.addEventListener('click', () => {
-                const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                applyTheme(next);
-                localStorage.setItem('mp-theme', next);
-            });
+    <section id="terminal" class="wrap section" aria-labelledby="terminal-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="terminal-title">Developer terminal</h2>
+        <p>A local portfolio simulation. Type a command or start with a shortcut.</p>
+      </div>
+      <div class="terminal material-panel" data-terminal hidden>
+        <div class="terminal-bar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg> <span>Portfolio shell</span><span>Local simulation</span></div>
+        <div class="terminal-output" tabindex="0" role="log" aria-label="Terminal output"></div>
+        <form class="terminal-form" autocomplete="off">
+          <span aria-hidden="true">$</span>
+          <label class="sr-only" for="command">Portfolio command</label>
+          <input id="command" name="command" maxlength="280" type="text" autocapitalize="none" spellcheck="false" aria-describedby="terminal-keys">
+          <button class="button" type="submit">Run</button>
+        </form>
+        <p class="terminal-keys" id="terminal-keys">Use Up or Down for history. Tab completes a matching command.</p>
+        <div class="terminal-shortcuts" role="group" aria-label="Suggested commands"></div>
+      </div>
+      <p class="flow-reference" data-fallback>The terminal needs JavaScript. You can still browse the <a href="#projects">projects</a>, <a href="#skills">skills</a>, and <a href="#contact">contact links</a>.</p>
+    </section>
 
-            /* ── Mobile nav ── */
-            const ham = document.getElementById('hamburger');
-            const mob = document.getElementById('mobile-nav');
-            ham.addEventListener('click', () => {
-                const open = mob.classList.toggle('open');
-                ham.classList.toggle('open', open);
-                ham.setAttribute('aria-expanded', open);
-            });
-            mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-                mob.classList.remove('open');
-                ham.classList.remove('open');
-                ham.setAttribute('aria-expanded', 'false');
-            }));
+    <section id="contact" class="wrap section contact" aria-labelledby="contact-title">
+      <div class="contact-inner material-panel" data-reveal>
+        <div><h2 id="contact-title">Let’s build something remarkable.</h2><p>I’m interested in backend, DevOps, and applied AI work.</p></div>
+        <div class="contact-methods">
+          <a class="contact-email" href="mailto:mananprajapati2805@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>mananprajapati2805@gmail.com</span></a>
+          <div class="contact-actions">
+            <a class="button" data-github-link href="https://github.com/Manan-2805"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 7v10M18 8a7 7 0 0 1-7 7H6"/></svg> GitHub</a>
+            <a class="button" href="https://linkedin.com/in/manan-prajapati-12475a307"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg> LinkedIn</a>
+            <button class="button" data-copy-email type="button" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Copy email</button>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            /* ── Preloader ── */
-            const loader = document.getElementById('preloader');
-            function hideLoader() {
-                loader.classList.add('hidden');
-                setTimeout(() => loader.style.display = 'none', 700);
-            }
-            if (document.readyState === 'complete') { hideLoader() }
-            else { window.addEventListener('load', hideLoader) }
-            setTimeout(hideLoader, 3000); // safety
-
-            /* ── Navbar scroll ── */
-            const navbar = document.getElementById('navbar');
-            let lastScroll = 0;
-            window.addEventListener('scroll', () => {
-                const s = window.scrollY;
-                navbar.classList.toggle('scrolled', s > 40);
-                document.getElementById('back-top-wrap').classList.toggle('visible', s > 400);
-                lastScroll = s;
-            }, { passive: true });
-
-
-
-            /* ── Hero text reveal (split chars) ── */
-            if (!noMotion) {
-                const chars = document.querySelectorAll('.hero-name .char');
-                const greeting = document.getElementById('hero-greeting');
-                const role = document.getElementById('hero-role');
-                const bio = document.getElementById('hero-bio');
-                const ctas = document.getElementById('hero-ctas');
-                chars.forEach((c, i) => {
-                    c.style.opacity = '0';
-                    c.style.transform = 'translateY(60px) rotate(8deg)';
-                    c.style.display = 'inline-block';
-                    c.style.transition = `opacity 0.5s ${0.05 * i + 0.3}s ease, transform 0.6s ${0.05 * i + 0.3}s cubic-bezier(0.16,1,0.3,1)`;
-                });
-                greeting.style.transition = 'opacity 0.5s 0.1s';
-                [role, bio, ctas].forEach((el, i) => {
-                    el.style.opacity = '0';
-                    el.style.transform = 'translateY(20px)';
-                    el.style.transition = `opacity 0.6s ${0.5 + i * 0.12}s ease, transform 0.6s ${0.5 + i * 0.12}s cubic-bezier(0.16,1,0.3,1)`;
-                });
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        greeting.style.opacity = '1';
-                        chars.forEach(c => { c.style.opacity = '1'; c.style.transform = 'translateY(0) rotate(0deg)' });
-                        [role, bio, ctas].forEach(el => { el.style.opacity = '1'; el.style.transform = 'translateY(0)' });
-                    });
-                });
-            }
-
-            /* ── GSAP ScrollTrigger reveals ── */
-            if (!noMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                gsap.registerPlugin(ScrollTrigger);
-                gsap.utils.toArray('.reveal').forEach(el => {
-                    gsap.fromTo(el,
-                        { opacity: 0, y: 40 },
-                        {
-                            opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
-                            scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
-                        }
-                    );
-                });
-            } else {
-                document.querySelectorAll('.reveal').forEach(el => {
-                    el.style.opacity = '1'; el.style.transform = 'none';
-                });
-            }
-
-            /* ── 3D tilt on project cards ── */
-            if (!noMotion) {
-                document.querySelectorAll('.project-card').forEach(card => {
-                    let ticking = false;
-                    card.addEventListener('mousemove', e => {
-                        if (ticking) return;
-                        ticking = true;
-                        requestAnimationFrame(() => {
-                            const r = card.getBoundingClientRect();
-                            const cx = (e.clientX - r.left) / r.width - 0.5;
-                            const cy = (e.clientY - r.top) / r.height - 0.5;
-                            card.style.transform = `perspective(800px) rotateY(${cx * 10}deg) rotateX(${-cy * 8}deg) translateZ(8px)`;
-                            card.style.boxShadow = `var(--glass-shadow), ${-cx * 20}px ${-cy * 20}px 40px rgba(124,106,240,0.12)`;
-                            ticking = false;
-                        });
-                    });
-                    card.addEventListener('mouseleave', () => {
-                        card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) translateZ(0px)';
-                        card.style.boxShadow = 'var(--glass-shadow)';
-                    });
-                });
-            }
-
-            /* ══════════════════════════════════════════════════════
-               TIMELINE SCROLL-DRAW LOGIC
-               ══════════════════════════════════════════════════════ */
-            (function initTimeline() {
-                const wrap = document.getElementById('timeline-wrap');
-                const svgEl = document.getElementById('timeline-svg');
-                const progress = document.getElementById('tl-progress');
-                const dot = document.getElementById('tl-dot');
-                const items = document.querySelectorAll('.tl-item');
-                const yearLabels = document.querySelectorAll('.tl-year-label');
-                if (!wrap || !svgEl || !progress || !dot) return;
-
-                // Dynamically create year nodes in the SVG to match items count
-                svgEl.querySelectorAll('.tl-node').forEach(node => node.remove());
-                const nodes = [];
-                items.forEach(item => {
-                    const year = item.dataset.year;
-                    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                    circle.setAttribute('class', 'tl-node');
-                    if (year) circle.setAttribute('data-year', year);
-                    circle.setAttribute('cx', '30');
-                    circle.setAttribute('r', '5');
-                    circle.setAttribute('fill', 'transparent');
-                    circle.setAttribute('stroke', 'rgba(124,106,240,0.3)');
-                    circle.setAttribute('stroke-width', '1.5');
-                    svgEl.appendChild(circle);
-                    nodes.push(circle);
-                });
-
-                /* Map year -> tl-item index */
-                const yearMap = {};
-                items.forEach((item, i) => {
-                    const y = item.dataset.year;
-                    if (y) yearMap[y] = i;
-                });
-
-                /* Compute Y positions for each item in SVG space */
-                function getNodeYs() {
-                    const wrapRect = wrap.getBoundingClientRect();
-                    const wrapTop = wrapRect.top + window.scrollY;
-                    const wrapHeight = wrapRect.height;
-                    const ys = [];
-                    items.forEach(item => {
-                        const r = item.getBoundingClientRect();
-                        const itemCenter = r.top + window.scrollY + r.height / 2;
-                        // Calculate fraction of item center relative to wrap height
-                        const fraction = (itemCenter - wrapTop) / wrapHeight;
-                        // Map fraction to SVG viewBox range [20, 780]
-                        const svgY = 20 + fraction * 760;
-                        ys.push(Math.max(20, Math.min(780, svgY)));
-                    });
-                    return ys;
-                }
-
-                /* Position node circles on SVG */
-                function positionNodes() {
-                    const ys = getNodeYs();
-                    nodes.forEach((n, i) => {
-                        if (ys[i] !== undefined) n.setAttribute('cy', ys[i]);
-                    });
-                }
-
-                /* Path total length */
-                function getPathLen() {
-                    try { return progress.getTotalLength() } catch (e) { return 760 }
-                }
-
-                /* Init path for drawing */
-                function initPath() {
-                    const len = getPathLen();
-                    progress.style.strokeDasharray = len;
-                    progress.style.strokeDashoffset = len;
-                }
-
-                positionNodes();
-                initPath();
-
-                // Observe timeline wrap height changes (due to fonts loading, viewport changes, etc.)
-                if (typeof ResizeObserver !== 'undefined') {
-                    const ro = new ResizeObserver(() => {
-                        positionNodes();
-                        initPath();
-                        onScroll();
-                    });
-                    ro.observe(wrap);
-                }
-
-                /* Comet offsets (delay in item-fraction) */
-                const cometDelays = [0.04, 0.09, 0.15, 0.22];
-
-                /* Scroll handler */
-                let rafId = null;
-                function onScroll() {
-                    if (rafId) return;
-                    rafId = requestAnimationFrame(() => {
-                        rafId = null;
-                        const wrapRect = wrap.getBoundingClientRect();
-                        const vh = window.innerHeight;
-                        /* Progress: 0 when wrap top hits 60% vh, 1 when wrap bottom hits 60% vh */
-                        const start = vh * 0.6;
-                        const end = vh * 0.6;
-                        const totalDist = wrapRect.height;
-                        const currentDist = start - wrapRect.top;
-                        const raw = currentDist / totalDist;
-                        const t = Math.max(0, Math.min(1, raw));
-
-                        /* Draw path */
-                        const len = getPathLen();
-                        progress.style.strokeDashoffset = len * (1 - t);
-
-                        /* Move main dot along path */
-                        try {
-                            const pt = progress.getPointAtLength(len * t);
-                            dot.setAttribute('cx', pt.x);
-                            dot.setAttribute('cy', pt.y);
-                        } catch (e) { }
-
-                        /* Activate item cards & year labels */
-                        const ys = getNodeYs();
-                        const len2 = getPathLen();
-                        const dotY = len2 * t;
-                        const approxDotVBY = 20 + (dotY / len2) * 760;
-
-                        items.forEach((item, i) => {
-                            const nodeY = ys[i] || 0;
-                            const svgRect = svgEl.getBoundingClientRect();
-                            const len3 = getPathLen();
-                            let approxDotRealY = 20 + (len3 * t / len3) * 760;
-                            /* simpler: compare progress fraction to node fraction */
-                            const nodeFrac = (nodeY - 20) / 760;
-                            const active = t >= nodeFrac - 0.03;
-                            if (active) item.classList.add('visible');
-                            /* Year label glow */
-                            const isCurrent = t >= nodeFrac - 0.05 && t <= (nodeFrac + 0.12);
-                            yearLabels[i] && yearLabels[i].classList.toggle('active', isCurrent);
-                            /* Node glow and highlight when current or passed */
-                            if (nodes[i]) {
-                                if (isCurrent) {
-                                    nodes[i].setAttribute('r', '7.5');
-                                    nodes[i].setAttribute('stroke', '#7c6af0');
-                                    nodes[i].setAttribute('stroke-width', '2.5');
-                                    nodes[i].setAttribute('fill', '#7c6af0');
-                                    nodes[i].style.filter = 'drop-shadow(0 0 8px rgba(124, 106, 240, 0.8))';
-                                    nodes[i].classList.add('active-current');
-                                    nodes[i].classList.remove('active-passed');
-                                } else if (active) {
-                                    nodes[i].setAttribute('r', '5');
-                                    nodes[i].setAttribute('stroke', 'rgba(124,106,240,0.8)');
-                                    nodes[i].setAttribute('stroke-width', '1.5');
-                                    nodes[i].setAttribute('fill', 'rgba(124,106,240,0.25)');
-                                    nodes[i].style.filter = 'none';
-                                    nodes[i].classList.add('active-passed');
-                                    nodes[i].classList.remove('active-current');
-                                } else {
-                                    nodes[i].setAttribute('r', '5');
-                                    nodes[i].setAttribute('stroke', 'rgba(124,106,240,0.3)');
-                                    nodes[i].setAttribute('stroke-width', '1.5');
-                                    nodes[i].setAttribute('fill', 'transparent');
-                                    nodes[i].style.filter = 'none';
-                                    nodes[i].classList.remove('active-passed', 'active-current');
-                                }
-                            }
-                        });
-                    });
-                }
-
-                if (noMotion) {
-                    /* Show all items without animation */
-                    items.forEach(item => item.classList.add('visible'));
-                    const len = getPathLen();
-                    progress.style.strokeDashoffset = 0;
-                    const pt = progress.getPointAtLength(len);
-                    dot.setAttribute('cx', pt.x || 30);
-                    dot.setAttribute('cy', pt.y || 780);
-                    nodes.forEach(node => {
-                        node.setAttribute('stroke', 'rgba(124,106,240,0.8)');
-                        node.setAttribute('fill', 'rgba(124,106,240,0.25)');
-                        node.classList.add('active-passed');
-                    });
-                } else {
-                    window.addEventListener('scroll', onScroll, { passive: true });
-                    onScroll();
-                }
-
-                /* Recompute on resize */
-                let resizeTimer;
-                window.addEventListener('resize', () => {
-                    clearTimeout(resizeTimer);
-                    resizeTimer = setTimeout(() => { positionNodes(); initPath(); onScroll(); }, 150);
-                });
-            })();
-
-        })(); // end IIFE
-    </script>
+  <footer class="wrap footer">
+    <p>© 2026 Manan Prajapati</p>
+    <p>Crafted with precision and care.</p>
+    <a class="footer-top" href="#main">Back to top <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    <a class="floating-top material-optical" data-optical="back-to-top" href="#main" aria-label="Back to top" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+  </footer>
 </body>
-
 </html>

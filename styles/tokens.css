@@ -1,0 +1,97 @@
+@font-face {
+  font-family: Inter;
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/space-grotesk-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-code: ui-monospace, 'Cascadia Code', monospace;
+  --page: 77rem;
+  --gutter: clamp(1rem, 4vw, 3.25rem);
+  --nav-offset: 7.5rem;
+  --radius-lg: 1.65rem;
+  --radius: 1rem;
+  --radius-sm: 0.65rem;
+  --section-gap: clamp(4rem, 8.3vw, 8rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 180ms;
+  --paper: #eeefea;
+  --text: #222d28;
+  --muted: #4b5850;
+  --accent: #27594f;
+  --secondary-ink: #7c5b2e;
+  --solid: #f4f6f0;
+  --line: #586e6252;
+  --bright-line: #fff;
+  --tint: #dce7de;
+  --focus: #285b51;
+  --primary: #27594f;
+  --on-primary: #fff;
+  --shadow: #283e3420;
+  --aurora-teal: #83b2a142;
+  --aurora-amber: #d5ba8150;
+  --diagram-grid: #60756836;
+  --ok: #1e6048;
+  --fail: #8f3947;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@supports (color: light-dark(black, white)) {
+  :root {
+    --paper: light-dark(#eeefea, #161d1c);
+    --text: light-dark(#222d28, #e8ede6);
+    --muted: light-dark(#4b5850, #bdc9bf);
+    --accent: light-dark(#27594f, #b0cebd);
+    --secondary-ink: light-dark(#7c5b2e, #d7b481);
+    --solid: light-dark(#f4f6f0, #222c29);
+    --line: light-dark(#586e6252, #95aa9b4d);
+    --bright-line: light-dark(#fff, #ceddce56);
+    --tint: light-dark(#dce7de, #34473f);
+    --focus: light-dark(#285b51, #c4dccd);
+    --primary: light-dark(#27594f, #a9c6b6);
+    --on-primary: light-dark(#fff, #192c24);
+    --shadow: light-dark(#283e3420, #080e0c66);
+    --aurora-teal: light-dark(#83b2a142, #4c77635c);
+    --aurora-amber: light-dark(#d5ba8150, #8c6b3b44);
+    --diagram-grid: light-dark(#60756836, #bbcdbb2b);
+    --ok: light-dark(#1e6048, #a9d9b6);
+    --fail: light-dark(#8f3947, #f0adb0);
+  }
+}
+
+@supports not (color: light-dark(black, white)) {
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] {
+    --paper: #161d1c;
+    --text: #e8ede6;
+    --muted: #bdc9bf;
+    --accent: #b0cebd;
+    --secondary-ink: #d7b481;
+    --solid: #222c29;
+    --line: #95aa9b52;
+    --bright-line: #ceddce56;
+    --tint: #34473f;
+    --focus: #c4dccd;
+    --primary: #a9c6b6;
+    --on-primary: #192c24;
+    --shadow: #080e0c66;
+    --aurora-teal: #4c77635c;
+    --aurora-amber: #8c6b3b44;
+    --diagram-grid: #bbcdbb2b;
+    --ok: #a9d9b6;
+    --fail: #f0adb0;
+  }
+}

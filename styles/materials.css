@@ -1,0 +1,108 @@
+:root {
+  --material-panel: #f4f6f0;
+  --material-raised: #fafbf6;
+  --material-control-line: #6f8175;
+  --material-rim: #fff;
+  --material-shadow: #293f3424;
+  --optical-tint: #f3f5edc2;
+  --frosted-tint: #f4f6f0e8;
+  --optical-copy: #1e3029;
+}
+
+:root[data-theme="dark"] {
+  --material-panel: #222c29;
+  --material-raised: #293630;
+  --material-control-line: #879a8d;
+  --material-rim: #d2e6d164;
+  --material-shadow: #080e0b82;
+  --optical-tint: #26332ddd;
+  --frosted-tint: #26322ded;
+  --optical-copy: #e4ece4;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root, :root[data-theme="dark"] {
+    --material-panel: light-dark(#f4f6f0, #222c29);
+    --material-raised: light-dark(#fafbf6, #293630);
+    --material-control-line: light-dark(#6f8175, #879a8d);
+    --material-rim: light-dark(#fff, #d2e6d164);
+    --material-shadow: light-dark(#293f3424, #080e0b82);
+    --optical-tint: light-dark(#f3f5edb8, #26332dc8);
+    --frosted-tint: light-dark(#f4f6f0e3, #26322ded);
+    --optical-copy: light-dark(#1e3029, #e4ece4);
+  }
+}
+
+.material-panel {
+  background-color: var(--material-panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 0.8rem 2.25rem var(--shadow);
+}
+
+.material-optical {
+  --optical-strength: 30;
+  --optical-surface-radius: 1.3rem;
+  --lens-color: var(--material-raised);
+  --lens-renderer: none;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  color: var(--optical-copy);
+  border: 1px solid var(--line);
+  border-top-color: var(--material-rim);
+  border-radius: var(--optical-surface-radius);
+  box-shadow: 0 0.7rem 2rem var(--material-shadow);
+}
+
+.material-optical::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background-color: var(--lens-color);
+  backdrop-filter: var(--lens-renderer);
+}
+
+.material-optical::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 var(--material-rim), inset 0 -1px 0 var(--line);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .material-optical {
+    --lens-color: var(--frosted-tint);
+    --lens-renderer: blur(12px) saturate(118%);
+  }
+}
+
+.material-optical[data-optical-mode="refractive"] {
+  --lens-color: var(--optical-tint);
+  --lens-renderer: var(--optical-filter, none);
+}
+
+.material-optical[data-optical-mode="solid"],
+[data-menu-open] .material-optical {
+  --lens-color: var(--material-raised);
+  --lens-renderer: none;
+}
+
+.optics-definitions { position: absolute; pointer-events: none; }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .material-optical, .material-optical[data-optical-mode="refractive"] {
+    --lens-color: var(--material-raised);
+    --lens-renderer: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .material-panel, .material-optical { border-color: CanvasText; box-shadow: none; }
+  .material-optical { --lens-color: Canvas; }
+}

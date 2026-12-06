@@ -1,0 +1,26 @@
+{
+  "name": "manan-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "dev": "node tests/server.mjs",
+    "lint:js": "eslint scripts tests *.js",
+    "lint:css": "stylelint 'styles/*.css'",
+    "lint:html": "html-validate index.html",
+    "check:static": "python3 tests/check.py && node tests/data.mjs",
+    "check": "npm run check:static && npm run lint:js && npm run lint:css && npm run lint:html",
+    "test": "playwright test",
+    "test:a11y": "playwright test --grep @axe",
+    "test:lighthouse": "node tests/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
+    "axe-core": "4.14.1",
+    "eslint": "10.15.0",
+    "html-validate": "11.25.0",
+    "stylelint": "18.2.0"
+  }
+}

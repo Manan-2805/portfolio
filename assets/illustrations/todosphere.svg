@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+  <defs>
+    <linearGradient id="field" x2="1" y2="1"><stop stop-color="#2c3e43"/><stop offset="1" stop-color="#212922"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#abcbd0" stroke-opacity=".13"/></pattern>
+    <linearGradient id="lane"><stop stop-color="#a4c3cc"/><stop offset="1" stop-color="#c8bf99"/></linearGradient>
+  </defs>
+  <path fill="url(#field)" d="M0 0h640v300H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v300H0z"/>
+  <path d="M77 152h116l63-57h135l60 57h112m-370 0 63 57h135l60-57" fill="none" stroke="url(#lane)" stroke-width="2.4"/>
+  <g fill="#3a473e" stroke="#b1c8cc" stroke-width="2">
+    <path d="m107 128 24 13v26l-24 13-24-13v-26z"/>
+    <path d="m293 71 24 13v26l-24 13-24-13V84z"/>
+    <path d="m369 71 24 13v26l-24 13-24-13V84z"/>
+    <path d="m293 185 24 13v26l-24 13-24-13v-26z"/>
+    <path d="m369 185 24 13v26l-24 13-24-13v-26z"/>
+    <path d="m528 128 24 13v26l-24 13-24-13v-26z"/>
+  </g>
+  <g fill="none" stroke="#cfe1c8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m99 154 5 5 11-11m398 6 6 5 10-11"/>
+    <path d="m285 96 6 5 10-11m60 6 6 5 10-11"/>
+  </g>
+  <path d="M286 211h14m62 0h14" stroke="#d5cfb1" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="197" cy="151" r="4" fill="#cfe1c8"/><circle cx="452" cy="152" r="4" fill="#d5cfb1"/>
+</svg>

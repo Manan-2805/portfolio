@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "block-no-empty": true,
+    "color-no-invalid-hex": true,
+    "declaration-block-no-duplicate-properties": true,
+    "property-no-unknown": true,
+    "function-no-unknown": true,
+    "at-rule-no-unknown": true,
+    "selector-type-no-unknown": true
+  }
+}

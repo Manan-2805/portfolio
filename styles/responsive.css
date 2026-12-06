@@ -1,0 +1,66 @@
+@media (max-width: 65rem) {
+  .wordmark > span:last-child { display: none; }
+  .wordmark::after { content: "Manan Prajapati"; position: absolute; clip-path: inset(50%); }
+}
+
+@media (max-width: 52rem) {
+  :root { --nav-offset: 5.1rem; }
+  .site-header:not([data-enhanced]) { position: relative; top: 0; }
+  .nav-shell { grid-template-columns: 1fr auto auto; }
+  .wordmark > span:last-child { display: inline; }
+  .wordmark::after { content: none; }
+  #site-nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
+  #site-nav ul { justify-content: start; }
+  .theme-control { grid-column: 3; grid-row: 1; }
+  .menu-toggle { grid-column: 2; grid-row: 1; }
+  .site-header[data-enhanced] #site-nav { border-top: 1px solid var(--line); padding-block: 0.4rem 0.15rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.74fr); gap: 1.1rem; }
+  .hero h1 { font-size: clamp(3.15rem, 10vw, 6rem); }
+  .hero-visual figcaption { display: none; }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid div:nth-child(even) { border-right: 0; }
+  .skills-grid div:nth-last-child(-n+4) { border-bottom: 1px solid var(--line); }
+  .skills-grid div:nth-last-child(-n+2) { border-bottom: 0; }
+}
+
+@media (max-width: 42rem) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); gap: 0.68rem; }
+  .hero-copy { display: contents; }
+  .hero-greeting { grid-area: 1 / 1; align-self: end; margin-block-end: 0; }
+  .hero h1 { grid-area: 2 / 1; font-size: clamp(2.44rem, 10vw, 4.1rem); }
+  .hero-visual { grid-area: 1 / 2 / 3 / 3; width: 100%; }
+  .portrait-shell { width: 84%; }
+  .portrait-ring { padding: 0.24rem; }
+  .orbit-point { width: 0.4rem; height: 0.4rem; }
+  .hero-role, .hero-intro, .hero-actions { grid-column: 1 / -1; margin-top: 0; }
+  .hero-role { margin-top: 0.28rem; }
+  .hero-actions { margin-top: 0.43rem; }
+  .technology-viewport { padding-bottom: 0.5rem; }
+  .project-grid { grid-template-columns: 1fr; }
+  .project-art img { height: clamp(9.35rem, 37vw, 13rem); }
+  .demo-body { grid-template-columns: minmax(0, 1fr); }
+  .demo-panel { border-left: 0; border-top: 1px solid var(--line); }
+  .experience, .contact-inner, .experiment-grid { grid-template-columns: minmax(0, 1fr); }
+  .timeline { --rail: 5rem; --rail-gap: 0.8rem; }
+  .milestone time { padding-right: 0.6rem; }
+  .milestone-card { padding: 0.7rem 0.74rem; }
+  .floating-top { inset-inline-end: 0.7rem; }
+}
+
+@media (max-width: 25rem) {
+  .wordmark { gap: 0.35rem; font-size: 0.84rem; }
+  .monogram { width: 2rem; height: 2rem; border-radius: 0.6rem; }
+  .nav-shell { gap: 0.25rem; padding-inline: 0.4rem; }
+  .theme-control { padding-inline: 0.36rem; }
+  .theme-control .icon, .menu-toggle .icon { display: none; }
+  .menu-toggle { font-size: 0.83rem; padding-inline: 0.5rem; }
+  .technology-heading { align-items: start; }
+  .timeline { --rail: 4.05rem; --rail-gap: 0.7rem; }
+  .milestone time { white-space: nowrap; font-size: 0.72rem; padding-right: 0.42rem; }
+}
+
+@media (max-width: 52rem) {
+  #site-nav { grid-column: 1 / -1; grid-row: 2; }
+  .theme-control { grid-column: 2; }
+  .menu-toggle { grid-column: 3; }
+}
