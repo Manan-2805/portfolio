@@ -2,7 +2,13 @@
 
 V3 is a static engineering portfolio with four featured projects, interactive architecture and delivery diagrams, and a browser-local terminal. Semantic HTML carries the portfolio content. CSS and vanilla JavaScript enhance it in modern browsers.
 
-## Local development
+[Open the public portfolio](https://manan-2805.github.io/portfolio/)
+
+## Architecture & Tech Stack
+
+Semantic HTML and CSS provide the content and layout. Vanilla JavaScript adds the interactive diagrams, theme controls and local terminal.
+
+## Quick Start / Try the Demo
 
 Use Node.js 22.19 or newer and Python 3.12 or newer. There is no build step.
 
@@ -12,6 +18,12 @@ npm run dev
 ```
 
 Open [the local portfolio](http://127.0.0.1:4173/portfolio/). The preview serves the same subdirectory layout as GitHub Pages.
+
+## Build & Release
+
+GitHub Pages publishes the static files from the root of `main`. The public project URL and local preview share the same subpath. Stop the development server with Ctrl-C. [Deployment guide](docs/DEPLOYMENT.md)
+
+## Testing & Verification
 
 ```sh
 npm run check
@@ -23,7 +35,7 @@ npm run test:lighthouse
 
 Set `PORTFOLIO_CAPTURE=1` for full-page and section screenshots. Local reports and images go in the ignored `.verification/` directory.
 
-## Maintain the content
+## Project Structure
 
 | Location | Purpose |
 | --- | --- |

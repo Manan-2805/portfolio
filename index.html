@@ -129,7 +129,7 @@
           <figcaption><span>Architecture illustration</span><span>Microphone → speech → tools → marketplace</span></figcaption>
         </figure>
         <div class="project-copy">
-          <div class="project-context"><span>Applied AI &amp; voice</span><span class="project-status">Marketplace prototype</span></div>
+          <div class="project-context"><span>Applied AI &amp; voice</span><span class="project-status">Simulated marketplace demo</span></div>
           <h3 id="grocerygenie-name">GroceryGenie</h3>
           <p class="project-intro">A grocery marketplace with a hands-free assistant for shopping and seller tasks.</p>
           <ul class="project-highlights">
@@ -140,7 +140,7 @@
           </ul>
           <details class="project-details">
             <summary>Engineering details<span class="sr-only"> for GroceryGenie</span></summary>
-            <p>Voice Mode uses AudioWorklet capture. Listening resumes after playback. The same assistant handles text and voice, using local commands or a configured hosted planner. Marketplace writes reuse the same transactional operations.</p>
+            <p>Voice Mode uses AudioWorklet capture. Listening resumes after playback. The same assistant handles text and voice, using local commands or a configured hosted planner. Marketplace writes reuse the same transactional operations. The guest catalog runs without credentials. Checkout, seller tools and the assistant use Google sign-in. Local voice also needs downloaded speech models and microphone permission.</p>
           </details>
           <a class="source-link" href="https://github.com/Manan-2805/GroceryGenie">View GroceryGenie on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
           <!-- Activate when authentic GroceryGenie media has been reviewed.
@@ -167,18 +167,18 @@
           <figcaption><span>Architecture illustration</span><span>Workbook → model → SQL checks → DuckDB</span></figcaption>
         </figure>
         <div class="project-copy">
-          <div class="project-context"><span>AI &amp; data engineering</span><span class="project-status">Testing &amp; optimization</span></div>
+          <div class="project-context"><span>AI &amp; data engineering</span><span class="project-status">Windows and Linux x64 release</span></div>
           <h3 id="sheetmind-name">SheetMind</h3>
           <p class="project-intro">A desktop workspace for asking questions about spreadsheets and turning results into charts.</p>
           <ul class="project-highlights">
-            <li>Electron starts a local FastAPI process, where imported worksheets and CSV data live in DuckDB.</li><li>A configured Ollama or OpenAI-compatible provider proposes SQL. The desktop service checks and runs supported queries.</li><li>The separate website serves documentation and installer downloads.</li>
+            <li>Electron starts a local FastAPI process, where imported worksheets and CSV data live in DuckDB.</li><li>A configured Ollama or OpenAI-compatible provider proposes SQL. The desktop service checks and runs supported queries.</li><li>The separate website provides documentation and links to the published desktop installers.</li>
           </ul>
           <ul class="tags" aria-label="Technologies">
             <li>Electron</li><li>React</li><li>FastAPI</li><li>DuckDB</li><li>Ollama</li>
           </ul>
           <details class="project-details">
             <summary>Engineering details<span class="sr-only"> for SheetMind</span></summary>
-            <p>The desktop app also supports workbook drafts, saved queries, dashboards, and exports. The web stack runs a separate FastAPI service with PostgreSQL. Local model use requires setup. Packaging support varies by platform and build.</p>
+            <p>The desktop app also supports workbook drafts, saved queries, dashboards, and exports. The web stack runs a separate FastAPI service with PostgreSQL. Local model use requires setup. <a href="https://github.com/Manan-2805/SheetMind/releases/tag/v0.1.0">Download v0.1.0 installers, Docker previews and checksums</a>. Windows installers are unsigned.</p>
           </details>
           <a class="source-link" href="https://github.com/Manan-2805/SheetMind">View SheetMind on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
           <!-- Activate when authentic SheetMind media has been reviewed.
@@ -205,18 +205,18 @@
           <figcaption><span>Architecture illustration</span><span>React → FastAPI → services → PostgreSQL</span></figcaption>
         </figure>
         <div class="project-copy">
-          <div class="project-context"><span>Backend &amp; full-stack engineering</span><span class="project-status">Implementation complete</span></div>
+          <div class="project-context"><span>Backend &amp; full-stack engineering</span><span class="project-status">Local source demo</span></div>
           <h3 id="spendwise-name">SpendWise</h3>
           <p class="project-intro">A personal finance app for recording income and expenses and understanding monthly spending.</p>
           <ul class="project-highlights">
-            <li>A React dashboard and filterable ledger read categorized transactions from a FastAPI service.</li><li>Services and repositories separate business rules from PostgreSQL queries.</li><li>Redis caches reports and backs Celery worker jobs. The stabilization branch adds a PostgreSQL email outbox.</li>
+            <li>A React dashboard and filterable ledger read categorized transactions from a FastAPI service.</li><li>Services and repositories separate business rules from PostgreSQL queries.</li><li>Redis caches reports and backs Celery worker jobs.</li>
           </ul>
           <ul class="tags" aria-label="Technologies">
             <li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Redis</li><li>Celery</li>
           </ul>
           <details class="project-details">
             <summary>Engineering details<span class="sr-only"> for SpendWise</span></summary>
-            <p>The stabilization branch persists account email jobs alongside account changes. A worker claims pending jobs and retries eligible failures. Its verification report covers disposable PostgreSQL, browser tests, Docker smoke tests, and a restore drill.</p>
+            <p>The local Compose demo includes sample transactions and Mailpit. Changing a password invalidates existing reset links. Failed logins leave sanitized audit events without issuing a session.</p>
           </details>
           <a class="source-link" href="https://github.com/Manan-2805/SpendWise">View SpendWise on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
           <!-- Activate when authentic SpendWise media has been reviewed.
@@ -243,18 +243,18 @@
           <figcaption><span>Architecture illustration</span><span>Checks → signed images → KinD → release gate</span></figcaption>
         </figure>
         <div class="project-copy">
-          <div class="project-context"><span>DevOps &amp; software delivery</span><span class="project-status">Implementation complete</span></div>
+          <div class="project-context"><span>DevOps &amp; software delivery</span><span class="project-status">Qualified Kubernetes lab</span></div>
           <h3 id="todosphere-name">TodoSphere</h3>
           <p class="project-intro">A task manager that also demonstrates how an application moves from a pull request to a qualified container release.</p>
           <ul class="project-highlights">
-            <li>Task changes and their audit records commit together. A background scheduler handles deadlines.</li><li>The delivery pipeline publishes scanned candidate images to GHCR and verifies their digests in hosted KinD.</li><li>A signed lab result gates the main pull request. Routing rollback is implemented and fixture-tested.</li>
+            <li>Task changes and their audit records commit together. A background scheduler handles deadlines.</li><li>The delivery pipeline publishes scanned candidate images to GHCR and verifies their digests in hosted KinD.</li><li>A signed lab result is required for promotion to main. Routing rollback is implemented and fixture-tested.</li>
           </ul>
           <ul class="tags" aria-label="Technologies">
             <li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li>
           </ul>
           <details class="project-details">
             <summary>Engineering details<span class="sr-only"> for TodoSphere</span></summary>
-            <p>The lab exercises browsers, bounded load, autoscaling, and Prometheus. LocalStack simulates S3. Fresh-cluster verification exercises first activation. A two-release rehearsal is needed to measure continuity during cutover.</p>
+            <p>The lab exercises browsers, bounded load, autoscaling, and Prometheus. LocalStack simulates S3. Fresh-cluster verification exercises first activation. The latest qualified images come from development. Promotion to main is pending on the required GitHub check.</p>
           </details>
           <a class="source-link" href="https://github.com/Manan-2805/TodoSphere">View TodoSphere on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
           <!-- Activate when authentic TodoSphere media has been reviewed.
@@ -288,7 +288,7 @@
         <summary>Architecture flow outlines</summary>
         <ul>
           <li><strong>GroceryGenie.</strong> Browser audio reaches local speech recognition over WebSockets. A shared assistant runs typed tools and returns a spoken reply.</li>
-          <li><strong>SheetMind.</strong> Electron starts a local API. A configured model proposes SQL, the app checks it, and DuckDB queries imported tables. The separate web app provides documentation and downloads.</li>
+          <li><strong>SheetMind.</strong> Electron starts a local API. A configured model proposes SQL, the app checks it, and DuckDB queries imported tables. The separate web app provides documentation and links to GitHub Releases.</li>
           <li><strong>SpendWise.</strong> A React form posts to FastAPI. Services use repositories to commit the transaction in PostgreSQL and return the result to the dashboard.</li>
           <li><strong>TodoSphere.</strong> An authenticated task update reaches the service layer. PostgreSQL commits the task and its audit record together.</li>
         </ul>
@@ -308,7 +308,7 @@
           <li>A development merge triggers same-commit checks, then candidate image builds and scans.</li>
           <li>The workflow publishes the images to GHCR and attests the digest record.</li>
           <li>A disposable KinD lab verifies the digests, migration, standby readiness, and the trial route.</li>
-          <li>The signed lab evidence gates the main PR. If verification fails after switching, the rollout code restores prior routing when available.</li>
+          <li>Promotion to main requires signed lab evidence and the protected pull request check. If verification fails after switching, the rollout code restores prior routing when available.</li>
         </ol>
       </details>
     </section>
