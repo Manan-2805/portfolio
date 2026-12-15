@@ -1,6 +1,6 @@
 export const pipeline = {
   repository: 'Manan-2805/TodoSphere',
-  revision: '2b8885a39b21845596dd1fc383ec49cdad91d3ed',
+  revision: '6d9c4e188341b6be9ee4c767ecfc29d390b2af22',
   groups: [
     ['Hosted GitHub Actions', ['source', 'quality', 'build', 'registry']],
     ['Disposable KinD release lab', ['lab', 'switch', 'verify', 'rollback']],
@@ -15,7 +15,7 @@ export const pipeline = {
     { id: 'switch', name: 'Switch lab route', tech: 'Blue-green Kubernetes', path: 'scripts/apply-release.sh', description: 'The rollout script waits for the candidate slot to be healthy before directing the lab route to it.' },
     { id: 'verify', name: 'Verify candidate', tech: 'Playwright, load and HPA', path: '.github/workflows/release-lab.yml', description: 'The lab exercises browser flows, bounded workloads, autoscaling, and metrics. A separate job signs the successful lab result.' },
     { id: 'rollback', name: 'Restore prior route', tech: 'Fixture-tested routing', path: 'scripts/tests/release-rollout.sh', description: 'If verification fails after the switch, the rollout restores healthy prior routing when it exists. A fresh cluster removes the candidate route. Database schema remains forward.' },
-    { id: 'gate', name: 'Main evidence gate', tech: 'Attestation verification', path: '.github/workflows/protect-main.yml', description: 'The main PR check reads the signed candidate and lab records for the exact development head. Release tagging remains a manual action.' },
+    { id: 'gate', name: 'Main evidence gate', tech: 'Attestation verification', path: '.github/workflows/protect-main.yml', description: 'The main PR check reads the signed candidate and lab records for the exact development head. Main promotion also requires that GitHub associate the successful evidence check with the pull request. Release tagging remains a manual action.' },
   ],
   edges: [['source', 'quality'], ['quality', 'build'], ['build', 'registry'], ['registry', 'lab'], ['lab', 'switch'], ['switch', 'verify'], ['verify', 'gate'], ['verify', 'rollback']],
   flows: [

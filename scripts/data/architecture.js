@@ -5,7 +5,7 @@ function node(id, name, tech, path, description) {
 export const architectures = {
   grocerygenie: {
     repository: 'Manan-2805/GroceryGenie',
-    revision: '3c9fc1dc149d18ca8ef4d0fd38e03912b4ab31e4',
+    revision: 'bbb4c2934b696d196d00434e678e44fc313e6ae1',
     groups: [
       ['Browser', ['client', 'capture']],
       ['API and local speech services', ['socket', 'transcribe', 'assistant', 'planner', 'tools', 'database', 'speech']],
@@ -19,7 +19,7 @@ export const architectures = {
       node('planner', 'Planning', 'Local or configured LLM', 'backend/app/assistant/provider.py', 'A configured hosted model can propose a bounded typed plan when basic local command handling is insufficient.'),
       node('tools', 'Marketplace tools', 'Typed Python actions', 'backend/app/assistant/operations.py', 'Confirmed changes reuse marketplace operations. Simulated checkout updates seller fulfillment and stock together.'),
       node('database', 'Marketplace data', 'PostgreSQL', 'backend/app/commerce/checkout.py', 'The transaction covers inventory, orders, fulfillment records, and idempotent checkout receipts.'),
-      node('speech', 'Speech reply', 'Piper TTS', 'backend/app/services/voice/tts.py', 'The local synthesizer streams reply audio through the voice connection for browser playback.'),
+      node('speech', 'Speech reply', 'Piper TTS', 'backend/app/services/voice/tts.py', 'Piper yields PCM chunks as it synthesizes the reply. The voice handler forwards them over the WebSocket for browser playback. The local model files are provisioned separately.'),
     ],
     edges: [['client', 'capture'], ['capture', 'socket'], ['socket', 'transcribe'], ['transcribe', 'assistant'], ['client', 'assistant'], ['assistant', 'planner'], ['planner', 'tools'], ['assistant', 'tools'], ['tools', 'database'], ['assistant', 'speech'], ['speech', 'socket']],
     flows: [
@@ -29,7 +29,7 @@ export const architectures = {
   },
   sheetmind: {
     repository: 'Manan-2805/SheetMind',
-    revision: 'c62add593185531b32a421dd758d0f20e06a5d22',
+    revision: '220c1fea6dacdfa21c89412d898170939b9a2769',
     groups: [
       ['Desktop workspace and configured model', ['desktop', 'renderer', 'api', 'importer', 'model', 'guard', 'duckdb', 'results']],
       ['Separate product website', ['web']],
@@ -43,7 +43,7 @@ export const architectures = {
       node('guard', 'Check and run SQL', 'DuckDB SQL guard', 'desktop-application/backend/services/sql_guard.py', 'The application checks supported SELECT queries and their referenced tables before execution.'),
       node('duckdb', 'Analytical store', 'DuckDB', 'desktop-application/backend/services/duckdb_service.py', 'DuckDB runs analytical queries against imported workspace data on the device.'),
       node('results', 'Results and export', 'Tables and charts', 'desktop-application/backend/routers/chat_router.py', 'The app returns query results, generates charts, and exposes export actions.'),
-      node('web', 'Product website', 'React, FastAPI, PostgreSQL', 'web-application/frontend/src/App.tsx', 'The web app has a separate service and provides the product site, documentation, and staged installer downloads.'),
+      node('web', 'Product website', 'React, FastAPI, PostgreSQL', 'web-application/frontend/src/App.tsx', 'The web app provides product documentation and a download page that links to published GitHub releases. Locally staged installers are shown when available.'),
     ],
     edges: [['desktop', 'renderer'], ['renderer', 'api'], ['api', 'importer'], ['importer', 'duckdb'], ['api', 'model'], ['model', 'guard'], ['guard', 'duckdb'], ['duckdb', 'results']],
     flows: [
@@ -53,7 +53,7 @@ export const architectures = {
   },
   spendwise: {
     repository: 'Manan-2805/SpendWise',
-    revision: '662663431055f894b401fcceb0c30864f6f5bbf3',
+    revision: 'ea61a3de40d0bafb228025ac0fc3d953d2f9f093',
     groups: [
       ['Browser', ['browser']],
       ['API, persistence and workers', ['api', 'service', 'repository', 'postgres', 'redis', 'worker', 'email']],
@@ -63,20 +63,20 @@ export const architectures = {
       node('api', 'HTTP routing', 'FastAPI', 'app/api/v1/endpoints/transactions.py', 'Routes apply authentication, validate the request, and delegate transaction operations.'),
       node('service', 'Business rules', 'Python services', 'app/services/transaction.py', 'The service coordinates financial writes, category rules and report invalidation.'),
       node('repository', 'Data access', 'SQLAlchemy', 'app/repositories/transaction.py', 'Repository methods scope SQL queries and writes to the owning account.'),
-      node('postgres', 'Authoritative data', 'PostgreSQL', 'app/models/transaction.py', 'Transactions and categories live in PostgreSQL. The stabilization branch also stores pending mail in a durable outbox.'),
+      node('postgres', 'Authoritative data', 'PostgreSQL', 'app/models/transaction.py', 'Transactions and categories live in PostgreSQL. Account recovery stores reset token hashes and expiry there.'),
       node('redis', 'Report cache and queue', 'Redis', 'app/services/report.py', 'Redis stores derived report values. It also transports background jobs for Celery.'),
-      node('worker', 'Background worker', 'Celery', 'app/worker/tasks.py', 'Celery workers poll and process eligible account mail jobs in the stabilization branch.'),
-      node('email', 'Account email', 'PostgreSQL outbox and SMTP', 'app/services/email_outbox.py', 'An outbox row is persisted with the account operation. Bounded retries handle eligible delivery failures.'),
+      node('worker', 'Background worker', 'Celery', 'app/worker/tasks.py', 'Celery workers process queued account verification and password-reset emails.'),
+      node('email', 'Account email', 'SMTP and Mailpit', 'app/worker/tasks.py', 'The worker sends verification and recovery messages over SMTP. Mailpit captures messages in the local Compose demo.'),
     ],
-    edges: [['browser', 'api'], ['api', 'service'], ['service', 'repository'], ['repository', 'postgres'], ['service', 'redis'], ['api', 'postgres'], ['postgres', 'worker'], ['redis', 'worker'], ['worker', 'email']],
+    edges: [['browser', 'api'], ['api', 'service'], ['service', 'repository'], ['repository', 'postgres'], ['service', 'redis'], ['api', 'postgres'], ['api', 'redis'], ['redis', 'worker'], ['worker', 'email']],
     flows: [
       { name: 'Expense creation to persistence', steps: ['browser', 'api', 'service', 'repository', 'postgres'] },
-      { name: 'Account email on the stabilization branch', steps: ['browser', 'api', 'postgres', 'worker', 'email'] },
+      { name: 'Account email', steps: ['browser', 'api', 'redis', 'worker', 'email'] },
     ],
   },
   todosphere: {
     repository: 'Manan-2805/TodoSphere',
-    revision: '2b8885a39b21845596dd1fc383ec49cdad91d3ed',
+    revision: '6d9c4e188341b6be9ee4c767ecfc29d390b2af22',
     groups: [
       ['Browser', ['browser']],
       ['Application and supporting services', ['api', 'auth', 'tasks', 'postgres', 'redis', 'scheduler', 'storage', 'metrics']],
